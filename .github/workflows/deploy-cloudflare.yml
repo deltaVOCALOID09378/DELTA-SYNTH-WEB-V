@@ -1,3 +1,12 @@
+# ==============================================================================
+# File Name: deploy-cloudflare.yml
+# Version: 2.1
+# Target Location: .github/workflows/deploy-cloudflare.yml
+# Purpose: Deploy DELTA-SYNTH-WEB-V static portal (src/public) to Cloudflare Pages
+# Made And Checked By DELTA SYNTH & All Code Agentic AI Engine
+# Original by Patiphat Wongyai (DELTA SYNTH)
+# ==============================================================================
+
 name: Deploy DELTA SYNTH Website to Cloudflare Pages
 
 on:
@@ -18,16 +27,16 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     name: Deploy to Cloudflare Pages
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
-        if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' }}
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

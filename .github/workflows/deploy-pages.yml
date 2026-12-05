@@ -1,3 +1,12 @@
+# ==============================================================================
+# File Name: deploy-pages.yml
+# Version: 2.1
+# Target Location: .github/workflows/deploy-pages.yml
+# Purpose: Deploy DELTA-SYNTH-WEB-V static portal (src/public) to GitHub Pages
+# Made And Checked By DELTA SYNTH & All Code Agentic AI Engine
+# Original by Patiphat Wongyai (DELTA SYNTH)
+# ==============================================================================
+
 name: Deploy DELTA SYNTH Website to GitHub Pages
 
 on:
@@ -28,10 +37,10 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
-      - name: Prepare GitHub Pages artifact (Exclude unconfigured CNAME)
+      - name: Prepare GitHub Pages artifact (Exclude CNAME & Disable Jekyll)
         run: |
-          # Remove CNAME so GitHub Pages serves directly on *.github.io without redirecting to an unconfigured domain
           rm -f src/public/CNAME
+          touch src/public/.nojekyll
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
