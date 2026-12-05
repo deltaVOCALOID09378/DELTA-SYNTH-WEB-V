@@ -2,301 +2,766 @@
 <html lang="th">
 <head>
 <!-- 
-  Made And Checked By DELTA SYNTH & Gemini AI 
+  Made And Checked By DELTA SYNTH & All Agentic AI Engine
   Original by Patiphat Wongyai (DELTA SYNTH)
+  Version: 3.5.1
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Collaboration & Projects · DELTA SYNTH Official</title>
-<meta name="description" content="ศูนย์รวมโครงการความร่วมมือและคลังเสียงศิลปินร่วมสังกัด DELTA SYNTH สตูดิโอพัฒนาคลังเสียงร้องเสมือนสัญชาติไทย">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230a0b16%22/><path d=%22M15 55 Q30 25 40 55 T65 55 T90 45%22 stroke=%22%234fe3d0%22 stroke-width=%228%22 fill=%22none%22/></svg>">
+<meta name="description" content="ทำเนียบโปรเจกต์ความร่วมมือและพันธมิตรคลังเสียงร้องเสมือนจริงของ DELTA SYNTH พร้อมระบบเชื่อมต่อโปรไฟล์ศิลปินรายบุคคล">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230d0d0d%22/><path d=%22M15 55 Q30 25 40 55 T65 55 T90 45%22 stroke=%22%23cc2200%22 stroke-width=%228%22 fill=%22none%22/></svg>">
 <link rel="stylesheet" href="style.css">
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
-  body {
-    background-color: #070814;
-    color: #f4f2fb;
-    font-family: 'IBM Plex Sans Thai', 'Inter', sans-serif;
+  /* Page-specific Roster & Grid Layouts */
+  .collab-hero {
+    text-align: center;
+    padding: 48px 0 32px;
   }
-  .glow-red {
-    text-shadow: 0 0 16px rgba(204, 34, 0, 0.7);
-  }
-  .collab-card {
-    background: rgba(14, 15, 26, 0.78);
-    border: 1px solid rgba(204, 34, 0, 0.22);
-    border-radius: 16px;
-    padding: 24px;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    backdrop-filter: blur(12px);
+  .section-title-wrap {
     display: flex;
-    flex-direction: column;
     justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid rgba(204, 34, 0, 0.3);
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    gap: 12px;
   }
-  .collab-card:hover {
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-desc {
+    font-size: 13px;
+    color: #a0a0a0;
+    margin: 4px 0 0;
+  }
+  .roster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .member-card {
+    background: rgba(18, 19, 32, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    color: inherit;
+    backdrop-filter: blur(12px);
+    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .member-card:hover {
+    background: rgba(28, 30, 50, 0.95);
     border-color: #ff4422;
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(204, 34, 0, 0.25);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 20px rgba(204, 34, 0, 0.4);
+  }
+  .member-avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center; /* Focus strictly on the face! */
+    border: 2px solid rgba(204, 34, 0, 0.5);
+    box-shadow: 0 0 12px rgba(204, 34, 0, 0.35);
+    flex-shrink: 0;
+    background: #0d0e1a;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .member-card:hover .member-avatar {
+    transform: scale(1.08);
+    border-color: #ff4422;
+    box-shadow: 0 0 18px rgba(255, 68, 34, 0.65);
+  }
+  .member-info {
+    flex-grow: 1;
+    min-width: 0;
+  }
+  .member-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .member-subname {
+    font-size: 12px;
+    color: #ff8877;
+    margin: 0 0 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .member-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .tag-engine {
+    font-family: var(--font-mono, monospace);
+    font-size: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #c0c0c0;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  .tag-role {
+    font-family: var(--font-mono, monospace);
+    font-size: 10px;
+    background: rgba(204, 34, 0, 0.15);
+    color: #ff7755;
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid rgba(204, 34, 0, 0.3);
   }
 </style>
 </head>
-<body class="flex flex-col min-h-screen selection:bg-red-900 selection:text-white relative">
-<canvas class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none" id="space-bg"></canvas>
+<body>
+<canvas id="space-bg"></canvas>
 
 <!-- Top Site Header & Navigation -->
-<header class="site-header" style="position: sticky; top:0; z-index: 50; background: rgba(10, 11, 22, 0.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(204,34,0,0.22);">
-  <div class="nav" style="max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;">
-    <a href="index.html" class="brand" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff;">
-      <span class="brand-mark" style="color: #cc2200; font-size: 26px; font-weight: 900; text-shadow: 0 0 14px rgba(204,34,0,0.8);">Δ</span>
-      <div>
-        <div style="font-weight: 700; font-size: 17px; letter-spacing: 0.05em;">DELTA SYNTH</div>
-        <small style="display: block; font-size: 9px; letter-spacing: 0.15em; color: #9c97b8;">VOCAL SYNTHESIS STUDIO</small>
-      </div>
+<header class="site-header">
+  <div class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">Δ</span>
+      <span>DELTA SYNTH<small>VOCAL SYNTHESIS STUDIO</small></span>
     </a>
-    <nav class="nav-links" id="site-navigation" style="display: flex; gap: 20px; font-size: 14px;">
-      <a href="index.html" style="color: #f4f2fb; text-decoration: none;" data-i18n="nav_main">Main</a>
-      <a href="about.html" style="color: #f4f2fb; text-decoration: none;" data-i18n="nav_about">About Us</a>
-      <a href="voicebank.html" style="color: #f4f2fb; text-decoration: none;" data-i18n="nav_voicebank">All Voicebank</a>
-      <a href="files.html" style="color: #f4f2fb; text-decoration: none;" data-i18n="nav_files">USTX / MIDI / SVP / VSQX</a>
-      <a href="collab.html" style="color: #ff4422; font-weight: 600; text-decoration: none;" data-i18n="nav_collab">Collaboration</a>
-      <a href="events.html" style="color: #f4f2fb; text-decoration: none;" data-i18n="nav_events">Events</a>
+    <nav class="nav-links" id="site-navigation">
+      <a href="index.html">Main</a>
+      <a href="about.html">About Us</a>
+      <a href="voicebank.html">All Voicebank</a>
+      <a href="files.html">USTX / MIDI / SVP / VSQX</a>
+      <a href="collab.html" class="active">Collaboration</a>
+      <a href="events.html">Events</a>
     </nav>
-    <!-- Language Switcher Component -->
-    <div class="lang-switcher" id="lang-switcher">
-      <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Select Language">
-        <span class="lang-flag" id="lang-flag">🇹🇭</span>
-        <span class="lang-current" id="lang-current">ภาษาไทย</span>
-        <span class="lang-code-tag" id="lang-code-tag">TH</span>
-      </button>
-      <div class="lang-dropdown" id="lang-dropdown" style="display: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;" role="menu" aria-label="Language selection"></div>
-    </div>
+    <button class="nav-toggle" aria-label="เปิดเมนูนำทาง">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M1 4H17M1 9H17M1 14H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 
-<main class="flex-grow pt-12 pb-24 relative z-10">
-  <div class="container mx-auto px-4 max-w-6xl">
+<main id="main-content">
+  <div class="wrap">
     
     <!-- Hero Header -->
-    <div class="text-center mb-16">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-red-500/30 bg-red-950/40 text-red-300 text-xs font-mono uppercase tracking-widest mb-4">
-        <span data-i18n="collab_eyebrow">PARTNERSHIPS & SPECIAL PROJECTS</span>
-      </div>
-      <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight glow-red mb-4" data-i18n="collab_h1">
-        COLLABORATION VOICEBANKS
-      </h1>
-      <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto font-light leading-relaxed">
-        โปรเจกต์ความร่วมมือสร้างสรรค์คลังเสียงร้องเสมือนจริง ระหว่าง <span class="text-red-400 font-medium">DELTA SYNTH</span> ร่วมกับผู้สร้างอิสระและศิลปินรับเชิญทั้งในและต่างประเทศ
-      </p>
+    <div class="collab-hero">
+      <span class="eyebrow">PARTNERSHIPS & SPECIAL PROJECTS</span>
+      <h1 style="margin: 12px 0 10px;">ทำเนียบโปรเจกต์และพันธมิตร<br><span style="background:var(--grad-signal);-webkit-background-clip:text;background-clip:text;color:transparent;">COLLABORATION ROSTER</span></h1>
+      <p class="lead" style="max-width:760px; margin:0 auto 24px;">ศูนย์รวมรายชื่อศิลปินและพันธมิตรความร่วมมือของ DELTA SYNTH รวบรวมสมาชิกกว่า 55 ตัวละคร พร้อมรูปโปรไฟล์แบบทางการ และระบบเชื่อมโยงเข้าสู่หน้าประวัติรายบุคคลโดยตรง</p>
       
-      <div class="mt-8 flex flex-wrap justify-center gap-4">
-        <a href="project.html" class="btn btn-primary" style="background:#cc2200; border-color:#cc2200;">
-          <span data-i18n="collab_btn_roster">ดูทำเนียบ 9 กลุ่มโปรเจกต์ทั้งหมด →</span>
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <a href="project.html" class="btn btn-primary btn-sm">
+          <span>ดูรายละเอียด 9 กลุ่มโปรเจกต์ทั้งหมด →</span>
         </a>
-        <a href="https://drive.google.com/drive/folders/1tboFHk0sj2Util_1CGBvqEPfV-qqCvMx?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-          <span data-i18n="collab_btn_drive">📂 คลังไดรฟ์รวม All Voicebanks</span>
+        <a href="voicebank.html" class="btn btn-ghost btn-sm">
+          <span>📂 สำรวจคลังเสียงทั้งหมด (All Voicebank)</span>
         </a>
       </div>
     </div>
 
-    <!-- Featured Collaboration Highlights -->
-    <div class="mb-16">
-      <div class="border-b border-red-900/40 pb-4 mb-8 flex justify-between items-end flex-wrap gap-4">
-        <div>
-          <h2 class="text-2xl font-bold text-white tracking-wide" data-i18n="collab_sub_title">Featured Collaboration Artists</h2>
-          <p class="text-sm text-gray-400" data-i18n="collab_sub_desc">ศิลปินและคลังเสียงไฮไลต์จากโปรเจกต์ความร่วมมือพิเศษ</p>
-        </div>
-        <span class="text-xs font-mono text-red-400/80">DELTA CO-OP ROSTER</span>
+    <!-- 1. Executive & Core Staff Showcase -->
+    <div class="section-title-wrap">
+      <div>
+        <h2 class="section-title">👑 ผู้บริหารค่ายและทีมงานประจำสตูดิโอ (Studio Executives & Staff)</h2>
+        <p class="section-desc">ศิลปินและแกนนำผู้รับหน้าที่พัฒนาและบริหารงานค่าย DELTA SYNTH โดยตรง</p>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        
-        <!-- Shiroino Mochi -->
-        <div class="collab-card">
-          <div>
-            <div class="relative w-full h-56 rounded-xl overflow-hidden mb-4 bg-black/40 border border-gray-800 flex items-center justify-center">
-              <img src="assets/images/voicebanks/full/Shiroino Mochi.png" alt="Shiroino Mochi" class="h-full object-contain hover:scale-105 transition-transform duration-300 drop-shadow-[0_0_15px_rgba(204,34,0,0.3)]">
-            </div>
-            <div class="flex items-center gap-2 mb-2">
-              <span class="px-2.5 py-0.5 bg-red-950 text-red-300 text-xs font-mono rounded border border-red-800/60">COLLAB</span>
-              <span class="text-xs text-gray-400 font-mono">UTAU VCV / DiffSinger</span>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-1">Shiroino Mochi</h3>
-            <p class="text-xs text-red-400 font-mono mb-2">ชิโรอิโนะ โมจิ</p>
-            <p class="text-xs text-gray-300 leading-relaxed mb-4">คลังเสียงโมจิตัวแทนความนุ่มฟู เสียงใส น่ารัก ร้องได้ทั้งภาษาไทยและญี่ปุ่นอย่างเป็นธรรมชาติ</p>
-          </div>
-          <a href="singers/shiroino_mochi.html" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-red-900/50 hover:bg-red-700 text-white rounded-lg text-xs font-mono font-medium tracking-wide transition border border-red-600/40">
-            <span>เข้าสู่โปรไฟล์ & ดาวน์โหลด →</span>
-          </a>
-        </div>
-
-        <!-- Quint -->
-        <div class="collab-card">
-          <div>
-            <div class="relative w-full h-56 rounded-xl overflow-hidden mb-4 bg-black/40 border border-gray-800 flex items-center justify-center">
-              <img src="assets/images/voicebanks/full/Quint.png" alt="Quint" class="h-full object-contain hover:scale-105 transition-transform duration-300 drop-shadow-[0_0_15px_rgba(204,34,0,0.3)]">
-            </div>
-            <div class="flex items-center gap-2 mb-2">
-              <span class="px-2.5 py-0.5 bg-red-950 text-red-300 text-xs font-mono rounded border border-red-800/60">PARTNER</span>
-              <span class="text-xs text-gray-400 font-mono">UTAU VCV / CVVC</span>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-1">Quint</h3>
-            <p class="text-xs text-red-400 font-mono mb-2">ควินต์</p>
-            <p class="text-xs text-gray-300 leading-relaxed mb-4">โทนเสียงทุ้มนุ่มทรงพลัง เหมาะกับเพลงร็อกและเพลงบรรเลงที่มีจังหวะหนักแน่น</p>
-          </div>
-          <a href="singers/quint.html" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-red-900/50 hover:bg-red-700 text-white rounded-lg text-xs font-mono font-medium tracking-wide transition border border-red-600/40">
-            <span>เข้าสู่โปรไฟล์ & ดาวน์โหลด →</span>
-          </a>
-        </div>
-
-        <!-- Felix -->
-        <div class="collab-card">
-          <div>
-            <div class="relative w-full h-56 rounded-xl overflow-hidden mb-4 bg-black/40 border border-gray-800 flex items-center justify-center">
-              <img src="assets/images/voicebanks/full/Felix.png" alt="Felix" class="h-full object-contain hover:scale-105 transition-transform duration-300 drop-shadow-[0_0_15px_rgba(204,34,0,0.3)]">
-            </div>
-            <div class="flex items-center gap-2 mb-2">
-              <span class="px-2.5 py-0.5 bg-red-950 text-red-300 text-xs font-mono rounded border border-red-800/60">COLLAB</span>
-              <span class="text-xs text-gray-400 font-mono">UTAU VCV / English</span>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-1">Felix</h3>
-            <p class="text-xs text-red-400 font-mono mb-2">เฟลิกซ์</p>
-            <p class="text-xs text-gray-300 leading-relaxed mb-4">โทนเสียงสากลคมชัด รองรับการขับร้องหลากหลายสไตล์ทั้งป็อปและอิเล็กทรอนิกส์</p>
-          </div>
-          <a href="singers/felix.html" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-red-900/50 hover:bg-red-700 text-white rounded-lg text-xs font-mono font-medium tracking-wide transition border border-red-600/40">
-            <span>เข้าสู่โปรไฟล์ & ดาวน์โหลด →</span>
-          </a>
-        </div>
-
-        <!-- Ibara Kouya -->
-        <div class="collab-card">
-          <div>
-            <div class="relative w-full h-56 rounded-xl overflow-hidden mb-4 bg-black/40 border border-gray-800 flex items-center justify-center">
-              <img src="assets/images/voicebanks/full/Ibara Kouya.png" alt="Ibara Kouya" class="h-full object-contain hover:scale-105 transition-transform duration-300 drop-shadow-[0_0_15px_rgba(204,34,0,0.3)]">
-            </div>
-            <div class="flex items-center gap-2 mb-2">
-              <span class="px-2.5 py-0.5 bg-red-950 text-red-300 text-xs font-mono rounded border border-red-800/60">OVERSEAS</span>
-              <span class="text-xs text-gray-400 font-mono">UTAU VCV / Japanese</span>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-1">Ibara Kouya</h3>
-            <p class="text-xs text-red-400 font-mono mb-2">อิบาระ โควยะ</p>
-            <p class="text-xs text-gray-300 leading-relaxed mb-4">ศิลปินสายพันธุ์เดือด โทนเสียงแกร่งทรงพลัง โดดเด่นในเพลงอนิเมะและเพลงร็อกสไตล์ญี่ปุ่น</p>
-          </div>
-          <a href="singers/ibara_kouya.html" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-red-900/50 hover:bg-red-700 text-white rounded-lg text-xs font-mono font-medium tracking-wide transition border border-red-600/40">
-            <span>เข้าสู่โปรไฟล์ & ดาวน์โหลด →</span>
-          </a>
-        </div>
-
-      </div>
+      <span class="status-pill" style="background:rgba(255,170,0,0.15); color:#ffaa00; border:1px solid rgba(255,170,0,0.4);">EXECUTIVE ROSTER</span>
     </div>
 
-    <!-- 9 Project Teams Overview Grid -->
-    <div class="glass-panel p-8 md:p-10 rounded-2xl border border-red-900/30">
-      <div class="border-b border-gray-800 pb-4 mb-6 flex items-center justify-between">
-        <div>
-          <h2 class="text-2xl font-bold text-white">9 Collaboration & Project Roster Categories</h2>
-          <p class="text-xs text-gray-400 font-mono mt-1">ORGANIZED BY CREATION CONTEXT & AFFILIATION</p>
+    <div class="roster-grid">
+      <!-- Ayanami Hikaru (CEO Agent) -->
+      <a href="singers/ayanami_hikaru.html" class="member-card" title="เปิดโปรไฟล์ Ayanami Hikaru">
+        <img src="assets/images/voicebanks/Ayanami Hikaru.png" alt="Ayanami Hikaru" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Ayanami Hikaru.png'">
+        <div class="member-info">
+          <h3 class="member-name">Ayanami Hikaru</h3>
+          <p class="member-subname">อายานามิ ฮิคารุ</p>
+          <div class="member-meta">
+            <span class="badge-ceo">★ CEO Agent</span>
+            <span class="tag-engine">UTAU / DiffSinger</span>
+          </div>
         </div>
-        <a href="project.html" class="text-xs text-red-400 hover:text-red-300 font-mono underline">ดูแบบเต็มในหน้า Project →</a>
-      </div>
+      </a>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="p-4 rounded-xl bg-black/40 border border-gray-800 hover:border-red-500/40 transition">
-          <span class="text-xs font-mono text-red-400">TEAM 01</span>
-          <h3 class="text-base font-bold text-white mt-1">B.L. Student 2019 Team</h3>
-          <p class="text-xs text-gray-400 mt-1">นักร้องรุ่นบุกเบิกตัวแทนความตั้งใจแรกเริ่มของทางค่าย</p>
+      <!-- Ayanami Kyoko (CEO Agent) -->
+      <a href="singers/ayanami_kyoko.html" class="member-card" title="เปิดโปรไฟล์ Ayanami Kyoko">
+        <img src="assets/images/voicebanks/Ayanami Kyoko.png" alt="Ayanami Kyoko" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Ayanami Kyoko.png'">
+        <div class="member-info">
+          <h3 class="member-name">Ayanami Kyoko</h3>
+          <p class="member-subname">อายานามิ เคียวโกะ</p>
+          <div class="member-meta">
+            <span class="badge-ceo">★ CEO Agent</span>
+            <span class="tag-engine">UTAU / DiffSinger</span>
+          </div>
         </div>
-        <div class="p-4 rounded-xl bg-black/40 border border-gray-800 hover:border-red-500/40 transition">
-          <span class="text-xs font-mono text-red-400">TEAM 02</span>
-          <h3 class="text-base font-bold text-white mt-1">Drawer Kingdom Team</h3>
-          <p class="text-xs text-gray-400 mt-1">กลุ่มนักร้องที่มีเอกลักษณ์เฉพาะตัวจากจินตนาการลายเส้น</p>
+      </a>
+
+      <!-- Thitiya Anantanetr (Staff) -->
+      <a href="singers/thitiya_anantanetr.html" class="member-card" title="เปิดโปรไฟล์ Thitiya Anantanetr">
+        <img src="assets/images/voicebanks/Thitiya Anantanetr.png" alt="Thitiya Anantanetr" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Thitiya Anantanetr.png'">
+        <div class="member-info">
+          <h3 class="member-name">Thitiya Anantanetr</h3>
+          <p class="member-subname">ธิติยา อนันตเนตร</p>
+          <div class="member-meta">
+            <span class="badge-staff">🛡️ Staff</span>
+            <span class="tag-engine">VCCV / DiffSinger</span>
+          </div>
         </div>
-        <div class="p-4 rounded-xl bg-black/40 border border-gray-800 hover:border-red-500/40 transition">
-          <span class="text-xs font-mono text-red-400">TEAM 03</span>
-          <h3 class="text-base font-bold text-white mt-1">Children Team</h3>
-          <p class="text-xs text-gray-400 mt-1">กลุ่มเสียงร้องสดใส วัยเยาว์ มีชีวิตชีวา</p>
+      </a>
+
+      <!-- Miro (Staff) -->
+      <a href="singers/miro.html" class="member-card" title="เปิดโปรไฟล์ Miro">
+        <img src="assets/images/voicebanks/Miro.png" alt="Miro" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Miro.png'">
+        <div class="member-info">
+          <h3 class="member-name">Miro</h3>
+          <p class="member-subname">มิโร่</p>
+          <div class="member-meta">
+            <span class="badge-staff">🛡️ Staff</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
         </div>
-        <div class="p-4 rounded-xl bg-black/40 border border-gray-800 hover:border-red-500/40 transition">
-          <span class="text-xs font-mono text-red-400">TEAM 04</span>
-          <h3 class="text-base font-bold text-white mt-1">Older Singer Team</h3>
-          <p class="text-xs text-gray-400 mt-1">กลุ่มเสียงร้องสุขุม ทุ้มลึก และเปี่ยมด้วยประสบการณ์</p>
-        </div>
-        <div class="p-4 rounded-xl bg-black/40 border border-gray-800 hover:border-red-500/40 transition">
-          <span class="text-xs font-mono text-red-400">TEAM 05</span>
-          <h3 class="text-base font-bold text-white mt-1">Partner Creator Team</h3>
-          <p class="text-xs text-gray-400 mt-1">ความร่วมมือกับครีเอเตอร์และสตูดิโอพันธมิตร</p>
-        </div>
-        <div class="p-4 rounded-xl bg-black/40 border border-gray-800 hover:border-red-500/40 transition">
-          <span class="text-xs font-mono text-red-400">TEAM 06</span>
-          <h3 class="text-base font-bold text-white mt-1">Creator Collaboration</h3>
-          <p class="text-xs text-gray-400 mt-1">การร่วมสร้างสรรค์กับนักร้องของนักแต่งเพลงและโปรดิวเซอร์</p>
-        </div>
-        <div class="p-4 rounded-xl bg-black/40 border border-gray-800 hover:border-red-500/40 transition">
-          <span class="text-xs font-mono text-red-400">TEAM 07</span>
-          <h3 class="text-base font-bold text-white mt-1">Overseas Collaboration</h3>
-          <p class="text-xs text-gray-400 mt-1">ความร่วมมือกับนักร้องและผู้สร้างสรรค์จากต่างประเทศ</p>
-        </div>
-        <div class="p-4 rounded-xl bg-black/40 border border-gray-800 hover:border-red-500/40 transition">
-          <span class="text-xs font-mono text-red-400">TEAM 08</span>
-          <h3 class="text-base font-bold text-white mt-1">7-11 Staff Singer Team</h3>
-          <p class="text-xs text-gray-400 mt-1">นักร้องจากสภาพแวดล้อมจริงและเรื่องราวรอบตัวอันคุ้นเคย</p>
-        </div>
-        <div class="p-4 rounded-xl bg-black/40 border border-gray-800 hover:border-red-500/40 transition">
-          <span class="text-xs font-mono text-red-400">TEAM 09</span>
-          <h3 class="text-base font-bold text-white mt-1">Volunteer Upgrade Charity</h3>
-          <p class="text-xs text-gray-400 mt-1">โครงการจิตอาสาและพัฒนาเพื่อสาธารณประโยชน์</p>
-        </div>
+      </a>
+    </div>
+
+    <!-- 2. TYU Project & Partner Creators (LGBTQ+ & Partner Creators) -->
+    <div class="section-title-wrap">
+      <div>
+        <h2 class="section-title">🌟 TYU Project & LGBTQ+ Partners (กลุ่มพันธมิตรสายสร้างสรรค์)</h2>
+        <p class="section-desc">โปรเจกต์นักร้องที่มุ่งเน้นความหลากหลาย ตัวตนอิสระ และการเปิดกว้างทางดนตรี</p>
       </div>
+      <span class="status-pill" style="background:rgba(192,132,252,0.15); color:#c084fc; border:1px solid rgba(192,132,252,0.4);">TEAM 05</span>
+    </div>
+
+    <div class="roster-grid">
+      <!-- Andromeda -->
+      <a href="singers/andromeda.html" class="member-card" title="เปิดโปรไฟล์ Andromeda">
+        <img src="assets/images/voicebanks/Andromeda.png" alt="Andromeda" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Andromeda.png'">
+        <div class="member-info">
+          <h3 class="member-name">Andromeda</h3>
+          <p class="member-subname">แอนโดรเมดา</p>
+          <div class="member-meta">
+            <span class="tag-role">TYU Partner</span>
+            <span class="tag-engine">UTAU / DiffSinger</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Uchu Sutori -->
+      <a href="singers/uchu_sutori.html" class="member-card" title="เปิดโปรไฟล์ Uchu Sutori">
+        <img src="assets/images/voicebanks/Uchu Sutori.png" alt="Uchu Sutori" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Uchu Sutori.png'">
+        <div class="member-info">
+          <h3 class="member-name">Uchu Sutori</h3>
+          <p class="member-subname">อุจู สตอรี่</p>
+          <div class="member-meta">
+            <span class="tag-role">LGBTQ+ Partner</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Namphueng -->
+      <a href="singers/namphueng.html" class="member-card" title="เปิดโปรไฟล์ Namphueng">
+        <img src="assets/images/voicebanks/Namphueng.png" alt="Namphueng" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Namphueng.png'">
+        <div class="member-info">
+          <h3 class="member-name">Namphueng</h3>
+          <p class="member-subname">น้ำผึ้ง</p>
+          <div class="member-meta">
+            <span class="tag-role">Partner Creator</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Narisa -->
+      <a href="singers/narisa.html" class="member-card" title="เปิดโปรไฟล์ Narisa">
+        <img src="assets/images/voicebanks/Narisa.png" alt="Narisa" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Narisa.png'">
+        <div class="member-info">
+          <h3 class="member-name">Narisa</h3>
+          <p class="member-subname">นริศา</p>
+          <div class="member-meta">
+            <span class="tag-role">Partner Creator</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- 3. Domestic Creator Collaborations (Team 06) -->
+    <div class="section-title-wrap">
+      <div>
+        <h2 class="section-title">🤝 ความร่วมมือกับครีเอเตอร์ชาวไทย (Domestic Creator Collaborations)</h2>
+        <p class="section-desc">โปรเจกต์ร่วมพัฒนากับนักพากย์และครีเอเตอร์ชื่อดังในคอมมูนิตี้ไทย</p>
+      </div>
+      <span class="status-pill" style="background:rgba(204,34,0,0.15); color:#ff5533; border:1px solid rgba(204,34,0,0.4);">TEAM 06</span>
+    </div>
+
+    <div class="roster-grid">
+      <!-- Guren Kani -->
+      <a href="singers/guren_kani.html" class="member-card" title="เปิดโปรไฟล์ Guren Kani">
+        <img src="assets/images/voicebanks/Guren Kani.png" alt="Guren Kani" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Guren Kani.png'">
+        <div class="member-info">
+          <h3 class="member-name">Guren Kani</h3>
+          <p class="member-subname">กุเร็น คานิ · Miki BlackQueen</p>
+          <div class="member-meta">
+            <span class="tag-role">Creator Collab</span>
+            <span class="tag-engine">UTAU VCV / AI</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Arun Kamonlanetr -->
+      <a href="singers/arun_kamonlanetr.html" class="member-card" title="เปิดโปรไฟล์ Arun Kamonlanetr">
+        <img src="assets/images/voicebanks/Arun Kamonlanetr.png" alt="Arun Kamonlanetr" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Arun Kamonlanetr.png'">
+        <div class="member-info">
+          <h3 class="member-name">Arun Kamonlanetr</h3>
+          <p class="member-subname">อรุณ กมลเนตร · ArunP</p>
+          <div class="member-meta">
+            <span class="tag-role">Private Collab</span>
+            <span class="tag-engine">UTAU / AI</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Bew Powerine -->
+      <a href="singers/bew__powerine.html" class="member-card" title="เปิดโปรไฟล์ Bew Powerine">
+        <img src="assets/images/voicebanks/Bew Powerine.png" alt="Bew Powerine" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Bew Powerine.png'">
+        <div class="member-info">
+          <h3 class="member-name">Bew Powerine</h3>
+          <p class="member-subname">บิว พาวเวอร์ไรน์</p>
+          <div class="member-meta">
+            <span class="tag-role">Powerine Family</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Beem Powerine -->
+      <a href="singers/beem_powerine.html" class="member-card" title="เปิดโปรไฟล์ Beem Powerine">
+        <img src="assets/images/voicebanks/Beem Powerine.png" alt="Beem Powerine" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Beem Powerine.png'">
+        <div class="member-info">
+          <h3 class="member-name">Beem Powerine</h3>
+          <p class="member-subname">บีม พาวเวอร์ไรน์</p>
+          <div class="member-meta">
+            <span class="tag-role">Powerine Family</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Ball Powerine -->
+      <a href="singers/ball_powerine.html" class="member-card" title="เปิดโปรไฟล์ Ball Powerine">
+        <img src="assets/images/voicebanks/Ball Powerine.png" alt="Ball Powerine" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Ball Powerine.png'">
+        <div class="member-info">
+          <h3 class="member-name">Ball Powerine</h3>
+          <p class="member-subname">บอล พาวเวอร์ไรน์</p>
+          <div class="member-meta">
+            <span class="tag-role">Powerine Family</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Kochujang -->
+      <a href="singers/kochujang.html" class="member-card" title="เปิดโปรไฟล์ Kochujang">
+        <img src="assets/images/voicebanks/Kochujang.png" alt="Kochujang" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Kochujang.png'">
+        <div class="member-info">
+          <h3 class="member-name">Kochujang</h3>
+          <p class="member-subname">โคชูจัง · TangmoThipawan</p>
+          <div class="member-meta">
+            <span class="tag-role">Creator Collab</span>
+            <span class="tag-engine">UTAU CVVC / AI</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- 4. International Creative Co-op (Team 07) -->
+    <div class="section-title-wrap">
+      <div>
+        <h2 class="section-title">🌏 คลังเสียงร่วมสังกัดจากต่างประเทศ (International Creative Co-op)</h2>
+        <p class="section-desc">ความร่วมมือกับครีเอเตอร์ระดับนานาชาติ ครอบคลุมคลังเสียงภาษาญี่ปุ่น อังกฤษ และจีน</p>
+      </div>
+      <span class="status-pill" style="background:rgba(79,227,208,0.15); color:#4fe3d0; border:1px solid rgba(79,227,208,0.4);">TEAM 07</span>
+    </div>
+
+    <div class="roster-grid">
+      <!-- Tenshi Saburo -->
+      <a href="singers/tenshi_saburo.html" class="member-card" title="เปิดโปรไฟล์ Tenshi Saburo">
+        <img src="assets/images/voicebanks/Tenshi Saburo.png" alt="Tenshi Saburo" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Tenshi Saburo.png'">
+        <div class="member-info">
+          <h3 class="member-name">Tenshi Saburo</h3>
+          <p class="member-subname">เทนชิ ซาบุโร่ (JP)</p>
+          <div class="member-meta">
+            <span class="tag-role">Overseas</span>
+            <span class="tag-engine">UTAU VCV</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Fuwari Bento -->
+      <a href="singers/fuwari_bento.html" class="member-card" title="เปิดโปรไฟล์ Fuwari Bento">
+        <img src="assets/images/voicebanks/Fuwari Bento.png" alt="Fuwari Bento" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Fuwari Bento.png'">
+        <div class="member-info">
+          <h3 class="member-name">Fuwari Bento</h3>
+          <p class="member-subname">ฟุวาริ เบนโตะ (JP)</p>
+          <div class="member-meta">
+            <span class="tag-role">Overseas</span>
+            <span class="tag-engine">UTAU VCV</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Shiroino Mochi -->
+      <a href="singers/shiroino_mochi.html" class="member-card" title="เปิดโปรไฟล์ Shiroino Mochi">
+        <img src="assets/images/voicebanks/Shiroino Mochi.png" alt="Shiroino Mochi" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Shiroino Mochi.png'">
+        <div class="member-info">
+          <h3 class="member-name">Shiroino Mochi</h3>
+          <p class="member-subname">ชิโรอิโนะ โมจิ (JP)</p>
+          <div class="member-meta">
+            <span class="tag-role">Overseas</span>
+            <span class="tag-engine">UTAU VCV / AI</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Yamada Takeshi -->
+      <a href="singers/yamada_takeshi.html" class="member-card" title="เปิดโปรไฟล์ Yamada Takeshi">
+        <img src="assets/images/voicebanks/Yamada Takeshi.png" alt="Yamada Takeshi" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Yamada Takeshi.png'">
+        <div class="member-info">
+          <h3 class="member-name">Yamada Takeshi</h3>
+          <p class="member-subname">ยามาดะ ทาเคชิ (JP)</p>
+          <div class="member-meta">
+            <span class="tag-role">Yamada Family</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Yamada Satoru -->
+      <a href="singers/yamada_satoru.html" class="member-card" title="เปิดโปรไฟล์ Yamada Satoru">
+        <img src="assets/images/voicebanks/Yamada Satoru.png" alt="Yamada Satoru" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Yamada Satoru.png'">
+        <div class="member-info">
+          <h3 class="member-name">Yamada Satoru</h3>
+          <p class="member-subname">ยามาดะ ซาโตรุ (JP)</p>
+          <div class="member-meta">
+            <span class="tag-role">Yamada Family</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Yamada Kimada -->
+      <a href="singers/yamada_kimada.html" class="member-card" title="เปิดโปรไฟล์ Yamada Kimada">
+        <img src="assets/images/voicebanks/Yamada Kimada.png" alt="Yamada Kimada" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Yamada Kimada.png'">
+        <div class="member-info">
+          <h3 class="member-name">Yamada Kimada</h3>
+          <p class="member-subname">ยามาดะ คิมาดะ (JP)</p>
+          <div class="member-meta">
+            <span class="tag-role">Yamada Family</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Kikokawa Usagi -->
+      <a href="singers/kikakowa_usagi.html" class="member-card" title="เปิดโปรไฟล์ Kikokawa Usagi">
+        <img src="assets/images/voicebanks/Kikokawa Usagi.png" alt="Kikokawa Usagi" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Kikokawa Usagi.png'">
+        <div class="member-info">
+          <h3 class="member-name">Kikokawa Usagi</h3>
+          <p class="member-subname">คิโคคาวะ อุซางิ (JP)</p>
+          <div class="member-meta">
+            <span class="tag-role">Overseas</span>
+            <span class="tag-engine">UTAU VCV</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Fangyu -->
+      <a href="singers/fangyu.html" class="member-card" title="เปิดโปรไฟล์ Fangyu">
+        <img src="assets/images/voicebanks/Fangyu.png" alt="Fangyu" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Fangyu.png'">
+        <div class="member-info">
+          <h3 class="member-name">Fangyu</h3>
+          <p class="member-subname">ฟางหยู (CN)</p>
+          <div class="member-meta">
+            <span class="tag-role">Chinese Co-op</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Koizumi Satoru -->
+      <a href="singers/koizumi_satoru.html" class="member-card" title="เปิดโปรไฟล์ Koizumi Satoru">
+        <img src="assets/images/voicebanks/Koizumi Satoru.png" alt="Koizumi Satoru" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Koizumi Satoru.png'">
+        <div class="member-info">
+          <h3 class="member-name">Koizumi Satoru</h3>
+          <p class="member-subname">โคอิซึมิ ซาโตรุ (JP)</p>
+          <div class="member-meta">
+            <span class="tag-role">Overseas</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mairu Maishi -->
+      <a href="singers/mairu_maishi.html" class="member-card" title="เปิดโปรไฟล์ Mairu Maishi">
+        <img src="assets/images/voicebanks/Mairu Maishi.png" alt="Mairu Maishi" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Mairu Maishi.png'">
+        <div class="member-info">
+          <h3 class="member-name">Mairu Maishi</h3>
+          <p class="member-subname">ไมรุ ไมชิ (JP)</p>
+          <div class="member-meta">
+            <span class="tag-role">Overseas</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Haruhiko -->
+      <a href="singers/haruhiko.html" class="member-card" title="เปิดโปรไฟล์ Haruhiko">
+        <img src="assets/images/voicebanks/Haruhiko.png" alt="Haruhiko" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Haruhiko.png'">
+        <div class="member-info">
+          <h3 class="member-name">Haruhiko</h3>
+          <p class="member-subname">ฮารุฮิโกะ (JP)</p>
+          <div class="member-meta">
+            <span class="tag-role">Overseas</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Ibara Kouya -->
+      <a href="singers/ibara_kouya.html" class="member-card" title="เปิดโปรไฟล์ Ibara Kouya">
+        <img src="assets/images/voicebanks/Ibara Kouya.png" alt="Ibara Kouya" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Ibara Kouya.png'">
+        <div class="member-info">
+          <h3 class="member-name">Ibara Kouya</h3>
+          <p class="member-subname">อิบาระ โคยะ (JP)</p>
+          <div class="member-meta">
+            <span class="tag-role">Overseas</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- 5. The Drawer Kingdom Alliance (Team 02) -->
+    <div class="section-title-wrap">
+      <div>
+        <h2 class="section-title">🎨 พันธมิตรอาณาจักรนักวาด (The Drawer Kingdom Alliance)</h2>
+        <p class="section-desc">โปรเจกต์กลุ่มนักร้องจากครีเอเตอร์สายวาดภาพและดีไซเนอร์</p>
+      </div>
+      <span class="status-pill" style="background:rgba(251,191,36,0.15); color:#fbbf24; border:1px solid rgba(251,191,36,0.4);">TEAM 02</span>
+    </div>
+
+    <div class="roster-grid">
+      <!-- Ahctan -->
+      <a href="singers/ahctan.html" class="member-card" title="เปิดโปรไฟล์ Ahctan">
+        <img src="assets/images/voicebanks/Ahctan.png" alt="Ahctan" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Ahctan.png'">
+        <div class="member-info">
+          <h3 class="member-name">Ahctan</h3>
+          <p class="member-subname">แอคตัน · FuOnaKa (Natcha Chanakit)</p>
+          <div class="member-meta">
+            <span class="tag-role">Drawer King</span>
+            <span class="tag-engine">UTAU 1.0</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Root -->
+      <a href="singers/root.html" class="member-card" title="เปิดโปรไฟล์ Root">
+        <img src="assets/images/voicebanks/Root.png" alt="Root" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Root.png'">
+        <div class="member-info">
+          <h3 class="member-name">Root</h3>
+          <p class="member-subname">รูท</p>
+          <div class="member-meta">
+            <span class="tag-role">Drawer King</span>
+            <span class="tag-engine">UTAU 1.0</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mrs. CodeZero -->
+      <a href="singers/code_zero.html" class="member-card" title="เปิดโปรไฟล์ Mrs. CodeZero">
+        <img src="assets/images/voicebanks/CodeZero.png" alt="CodeZero" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/CodeZero.png'">
+        <div class="member-info">
+          <h3 class="member-name">Mrs. CodeZero</h3>
+          <p class="member-subname">โค้ดซีโร่</p>
+          <div class="member-meta">
+            <span class="tag-role">Drawer King</span>
+            <span class="tag-engine">UTAU 1.0</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- ARZB TV -->
+      <a href="singers/arzbtv.html" class="member-card" title="เปิดโปรไฟล์ ARZB TV">
+        <img src="assets/images/voicebanks/ARZB TV.png" alt="ARZB TV" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/ARZB TV.png'">
+        <div class="member-info">
+          <h3 class="member-name">ARZB TV</h3>
+          <p class="member-subname">เออาร์แซดบี ทีวี</p>
+          <div class="member-meta">
+            <span class="tag-role">Drawer King</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- 6. Volunteer Upgrade Charity Project (Team 09) -->
+    <div class="section-title-wrap">
+      <div>
+        <h2 class="section-title">🌱 โครงการจิตอาสาเพื่อสังคม (Volunteer Upgrade Charity Project)</h2>
+        <p class="section-desc">โปรเจกต์นักร้องที่สร้างสรรค์เพื่อตอบแทนสังคมและสร้างแรงบันดาลใจ</p>
+      </div>
+      <span class="status-pill" style="background:rgba(52,211,153,0.15); color:#34d399; border:1px solid rgba(52,211,153,0.4);">TEAM 09</span>
+    </div>
+
+    <div class="roster-grid">
+      <!-- Sakultala -->
+      <a href="singers/sakultala.html" class="member-card" title="เปิดโปรไฟล์ Sakultala">
+        <img src="assets/images/voicebanks/Sakultala.png" alt="Sakultala" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Sakultala.png'">
+        <div class="member-info">
+          <h3 class="member-name">Sakultala</h3>
+          <p class="member-subname">สกุลทลา</p>
+          <div class="member-meta">
+            <span class="tag-role">Volunteer</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Helen -->
+      <a href="singers/helen.html" class="member-card" title="เปิดโปรไฟล์ Helen">
+        <img src="assets/images/voicebanks/Helen.png" alt="Helen" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Helen.png'">
+        <div class="member-info">
+          <h3 class="member-name">Helen</h3>
+          <p class="member-subname">เฮเลน</p>
+          <div class="member-meta">
+            <span class="tag-role">Volunteer</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Kangfu -->
+      <a href="singers/kangfu.html" class="member-card" title="เปิดโปรไฟล์ Kangfu">
+        <img src="assets/images/voicebanks/Kangfu.png" alt="Kangfu" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Kangfu.png'">
+        <div class="member-info">
+          <h3 class="member-name">Kangfu</h3>
+          <p class="member-subname">กังฟู</p>
+          <div class="member-meta">
+            <span class="tag-role">Volunteer</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Jonu -->
+      <a href="singers/jonu.html" class="member-card" title="เปิดโปรไฟล์ Jonu">
+        <img src="assets/images/voicebanks/Jonu.png" alt="Jonu" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Jonu.png'">
+        <div class="member-info">
+          <h3 class="member-name">Jonu</h3>
+          <p class="member-subname">โจนู</p>
+          <div class="member-meta">
+            <span class="tag-role">Volunteer</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Dokya -->
+      <a href="singers/dokya.html" class="member-card" title="เปิดโปรไฟล์ Dokya">
+        <img src="assets/images/voicebanks/Dokya.png" alt="Dokya" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Dokya.png'">
+        <div class="member-info">
+          <h3 class="member-name">Dokya</h3>
+          <p class="member-subname">ดอกหญ้า</p>
+          <div class="member-meta">
+            <span class="tag-role">Volunteer</span>
+            <span class="tag-engine">UTAU 1.0</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Fellowwhite -->
+      <a href="singers/fellowwhite.html" class="member-card" title="เปิดโปรไฟล์ Fellowwhite">
+        <img src="assets/images/voicebanks/Fellowwhite.png" alt="Fellowwhite" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Fellowwhite.png'">
+        <div class="member-info">
+          <h3 class="member-name">Fellowwhite</h3>
+          <p class="member-subname">เฟลโลว์ไวท์</p>
+          <div class="member-meta">
+            <span class="tag-role">Volunteer</span>
+            <span class="tag-engine">UTAU CVVC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Tagpy -->
+      <a href="singers/tagpy.html" class="member-card" title="เปิดโปรไฟล์ Tagpy">
+        <img src="assets/images/voicebanks/Tagpy.png" alt="Tagpy" class="member-avatar" onerror="this.src='assets/images/voicebanks/full/Tagpy.png'">
+        <div class="member-info">
+          <h3 class="member-name">Tagpy</h3>
+          <p class="member-subname">แท็กปี้</p>
+          <div class="member-meta">
+            <span class="tag-role">Volunteer</span>
+            <span class="tag-engine">UTAU 1.0</span>
+          </div>
+        </div>
+      </a>
     </div>
 
   </div>
 </main>
 
 <!-- Unified Site Footer -->
-<footer class="site-footer" style="background: #05060c; border-top: 1px solid rgba(204,34,0,0.2); padding: 48px 0 24px; margin-top: 40px;">
-  <div class="wrap" style="max-width: 1180px; margin: 0 auto; padding: 0 24px;">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; margin-bottom: 32px;">
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
       <div>
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-          <span style="color: #cc2200; font-size: 22px; font-weight: bold;">Δ</span>
-          <span style="font-weight: 700; color: #fff;">DELTA SYNTH</span>
+        <div class="brand" style="margin-bottom:14px;">
+          <span class="brand-mark">Δ</span>
+          <span>DELTA SYNTH<small>VOCAL SYNTHESIS STUDIO</small></span>
         </div>
-        <p style="font-size: 13.5px; color: #9c97b8; line-height: 1.6;">สตูดิโอพัฒนาคลังเสียงร้องเสมือนสัญชาติไทย ก่อตั้งขึ้นในปี ค.ศ. 2019 สรรค์สร้างคลังเสียง UTAU และ DiffSinger AI พร้อมแจกจ่ายไฟล์โปรเจกต์ดนตรีฟรีเพื่อทุกคน</p>
+        <p style="max-width:340px; font-size:13.5px;">สตูดิโอพัฒนาคลังเสียงร้องเสมือนสัญชาติไทย ก่อตั้งปี 2019 ผลิตคลังเสียง UTAU และ Diffsinger AI มาแล้วกว่า 55 ตัวละคร</p>
       </div>
-      <div>
-        <h4 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #cc2200; margin-bottom: 12px;">Sitemap</h4>
-        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #9c97b8;">
-          <a href="index.html" class="hover:text-white transition">Main (หน้าแรก)</a>
-          <a href="about.html" class="hover:text-white transition">About Us (เกี่ยวกับเรา)</a>
-          <a href="voicebank.html" class="hover:text-white transition">All Voicebank (คลังเสียงทั้งหมด)</a>
-          <a href="files.html" class="hover:text-white transition">USTX / MIDI / SVP / VSQX (ไฟล์เพลง)</a>
-          <a href="collab.html" class="hover:text-white transition text-red-400">Collaboration (โปรเจกต์ร่วม)</a>
-          <a href="events.html" class="hover:text-white transition">Events (กิจกรรม)</a>
-        </div>
+      <div class="footer-links">
+        <h4>Sitemap</h4>
+        <a href="index.html">Main</a>
+        <a href="about.html">About Us</a>
+        <a href="voicebank.html">All Voicebank</a>
+        <a href="files.html">USTX / MIDI / SVP / VSQX</a>
+        <a href="collab.html">Collaboration</a>
+        <a href="events.html">Events</a>
       </div>
-      <div>
-        <h4 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #cc2200; margin-bottom: 12px;">Contact & Community</h4>
-        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #9c97b8;">
-          <a href="mailto:delta.vocaloid09378@gmail.com" class="hover:text-white transition">Gmail: delta.vocaloid09378@gmail.com</a>
-          <a href="https://drive.google.com/drive/folders/1tboFHk0sj2Util_1CGBvqEPfV-qqCvMx?usp=drive_link" target="_blank" rel="noopener" class="text-red-400 hover:text-red-300 transition font-medium">Google Drive Voicebanks Hub</a>
-          <a href="#" class="hover:text-white transition">YouTube: DELTA SYNTH Official</a>
-          <a href="#" class="hover:text-white transition">TikTok: @deltasynth</a>
-          <a href="#" class="hover:text-white transition">X: @deltasynth</a>
-        </div>
+            <div class="footer-links">
+        <h4>Contact & Channels</h4>
+        <a href="mailto:delta.vocaloid09378@gmail.com">Gmail: delta.vocaloid09378@gmail.com</a>
+        <a href="https://www.youtube.com/@deltaSYNTH0320" target="_blank" rel="noopener noreferrer">YouTube — @deltaSYNTH0320</a>
+        <a href="https://www.tiktok.com/@deltavocaloid" target="_blank" rel="noopener noreferrer">TikTok — @deltavocaloid</a>
+        <a href="https://ko-fi.com/deltavocaloid" target="_blank" rel="noopener noreferrer">Ko-fi — deltavocaloid</a>
+        <a href="https://patiphatwongyai.wixsite.com/deltasynth" target="_blank" rel="noopener noreferrer">Original Site (Wix Archive)</a>
+        <a href="https://deltavocaloid09378.github.io/DELTA-SYNTH-WEB-V/index.html" target="_blank" rel="noopener noreferrer">GitHub Web Platform</a>
       </div>
     </div>
-    <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: #6f6b8c;">
-      <span>© Since 2019 — DELTA SYNTH Studio. All rights reserved.</span>
-      <span>Made And Checked By DELTA SYNTH & Gemini AI</span>
+    <div class="footer-bottom">
+      <span>© Since 2019 — DELTA SYNTH's Team</span>
+      <span>Made in Thailand</span>
     </div>
   </div>
 </footer>
 
-<script src="js/starfield.js"></script>
-<script>
-  if (typeof Starfield !== 'undefined') {
-    new Starfield('space-bg');
-  }
-</script>
-  <script src="js/i18n.js"></script>
+<script src="script.js"></script>
+<script src="js/space-bg.js"></script>
+<script src="js/i18n.js"></script>
 </body>
 </html>

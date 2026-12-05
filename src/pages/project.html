@@ -25,6 +25,7 @@
 </style>
 </head>
 <body>
+<canvas id="space-bg"></canvas>
 
 <canvas id="space-bg" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
 
@@ -35,30 +36,18 @@
       <span class="brand-mark">&#916;</span>
       <span>DELTA SYNTH<small>VOCAL SYNTHESIS STUDIO</small></span>
     </a>
-        <div style="display: flex; align-items: center; gap: 16px;">
-      <nav class="nav-links" id="site-navigation" aria-label="เมนูหลัก">
-        <a href="index.html" data-i18n="nav_main">Main</a>
-        <a href="about.html" data-i18n="nav_about">About Us</a>
-        <a href="voicebank.html" data-i18n="nav_voicebank">All Voicebank</a>
-        <a href="files.html" data-i18n="nav_files">USTX / MIDI / SVP / VSQX</a>
-        <a href="collab.html" data-i18n="nav_collab">Collaboration</a>
-        <a href="events.html" data-i18n="nav_events">Events</a>
-      </nav>
-
-      <!-- Language Switcher Component -->
-      <div class="lang-switcher" id="lang-switcher">
-        <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Select Language">
-          <span class="lang-flag" id="lang-flag">🇹🇭</span>
-          <span class="lang-current" id="lang-current">ภาษาไทย</span>
-          <span class="lang-code-tag" id="lang-code-tag">TH</span>
-        </button>
-        <div class="lang-dropdown" id="lang-dropdown" style="display: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;" role="menu" aria-label="Language selection"></div>
-      </div>
-
-      <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-label="เปิดเมนูนำทาง" data-i18n-aria="nav_toggle_open">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M1 4H17M1 9H17M1 14H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </button>
-    </div>
+    <nav class="nav-links" id="site-navigation">
+      <a href="index.html">หน้าหลัก (Main)</a>
+      <a href="about.html">เกี่ยวกับเรา (About Us)</a>
+      <a href="voicebank.html">คลังเสียงทั้งหมด (All Voicebank)</a>
+      <a href="files.html">ไฟล์โปรเจกต์ (USTX / MIDI / SVP / VSQX)</a>
+      <a href="collab.html">คอลแลปส์ (Collaboration)</a>
+      <a href="events.html">กิจกรรม (Events)</a>
+      <a href="project.html" class="active">โปรเจกต์ (Projects)</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M1 4H17M1 9H17M1 14H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 
@@ -67,11 +56,11 @@
   <section class="page-hero">
     <div class="wrap">
       <span class="crumb">DELTA SYNTH / Projects &amp; Teams</span>
-      <h1 data-i18n="project_h1">ทำเนียบ 9 กลุ่มโปรเจกต์<br><span style="background:var(--grad-signal);-webkit-background-clip:text;background-clip:text;color:transparent;">DELTA SYNTH PROJECTS</span></h1>
+      <h1>ทำเนียบ 9 กลุ่มโปรเจกต์<br><span style="background:var(--grad-signal);-webkit-background-clip:text;background-clip:text;color:transparent;">DELTA SYNTH PROJECTS</span></h1>
       <p class="lead" style="max-width:760px;">ศูนย์รวมรายชื่อโปรเจกต์และกลุ่มศิลปินทั้งหมด 9 กลุ่มภายใต้การดูแลของค่าย ครอบคลุมทั้งนักร้องหลักประจำค่าย นักร้องสายอาร์ต กลุ่มวัยเยาว์ กลุ่มวัยเก๋า พันธมิตรครีเอเตอร์ และโปรเจกต์ความร่วมมือระดับนานาชาติ</p>
       <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px;">
         <a href="voicebank.html" class="link-chip" style="padding: 10px 22px; font-size: 14px; background: var(--primary); color: #fff;">ดูแคตตาล็อกคลังเสียงรวม (All Voicebanks) →</a>
-        <a href="https://drive.google.com/drive/folders/1tboFHk0sj2Util_1CGBvqEPfV-qqCvMx?usp=drive_link" target="_blank" rel="noopener" class="link-chip" style="padding: 10px 22px; font-size: 14px;">📂 Master Voicebank Drive</a>
+        <a href="voicebank.html" class="link-chip" style="padding: 10px 22px; font-size: 14px;">📂 คลังเสียงทั้งหมด (All Voicebanks)</a>
       </div>
     </div>
   </section>
@@ -91,11 +80,33 @@
           </div>
         </div>
         <div class="roster">
+        <article class="vcard" data-tags="all">
+          <div class="vcard-media">
+            <img src="assets/images/voicebanks/full/New Day.png" alt="New Day" loading="lazy" onerror="this.src='assets/images/voicebanks/New Day.png'">
+            <span class="status status-upcoming" style="background: #ffaa00; color: #000;">⏳ รอเปิดตัว</span>
+            <span class="num">NDAY</span>
+          </div>
+          <div class="vcard-body">
+            <h3>New Day</h3>
+            <div class="role">นิวเดย์</div>
+            <p class="vcard-bio">เสียงร้องโทนธรรมชาติ สดใส เปี่ยมพลังบวก สำหรับแนวป๊อปสมัยใหม่ (สถานะรอเปิดตัวอย่างเป็นทางการ)</p>
+            <div class="vcard-stats">
+              <div><b>อายุ (Age)</b><span>18</span></div>
+              <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Jaturathep</span></div>
+              <div><b>แนวเพลง (Genre)</b><span>Modern Pop / Acoustic</span></div>
+              <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger / RVC</span></div>
+            </div>
+            <div class="vcard-links">
+              <a class="link-chip" href="singers/new_day.html">โปรไฟล์ (Profile)</a>
+            </div>
+          </div>
+        </article>
           
         <article class="vcard" data-tags="all">
           <div class="vcard-media">
             <img src="assets/images/voicebanks/full/Ayanami Hikaru.png" alt="Ayanami Hikaru" loading="lazy" onerror="this.src='assets/images/voicebanks/Ayanami Hikaru.png'">
-            <span class="status status-active">ACTIVE</span>
+            <span class="badge-ceo">★ CEO Agent</span>
             <span class="num">AYAN</span>
           </div>
           <div class="vcard-body">
@@ -105,12 +116,34 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>20</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>DELTA SYNTH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Pop EDM Rock</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
             <div class="vcard-links">
               <a class="link-chip" href="singers/ayanami_hikaru.html">โปรไฟล์ (Profile)</a>
+            </div>
+          </div>
+        </article>
+        <article class="vcard" data-tags="all">
+          <div class="vcard-media">
+            <img src="assets/images/voicebanks/full/Ayanami Kyoko.png" alt="Ayanami Kyoko" loading="lazy" onerror="this.src='assets/images/voicebanks/Ayanami Kyoko.png'">
+            <span class="badge-ceo">★ CEO Agent</span>
+            <span class="num">KYOK</span>
+          </div>
+          <div class="vcard-body">
+            <h3>Ayanami Kyoko</h3>
+            <div class="role">อายานามิ เคียวโกะ</div>
+            <p class="vcard-bio">นักร้องหญิงจากโปรเจกต์ All DELTA's Voice Acting สองพี่น้อง Ayanami ขึ้นตรงต่อสตูดิโอ (CEO Agent) เสียงทรงพลังในช่วงสูง</p>
+            <div class="vcard-stats">
+              <div><b>อายุ (Age)</b><span>19</span></div>
+              <div><b>เพศ (Gender)</b><span>LGBTQ+</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
+              <div><b>แนวเพลง (Genre)</b><span>Pop / Rock / Anisong / Ballad</span></div>
+              <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
+            </div>
+            <div class="vcard-links">
+              <a class="link-chip" href="singers/ayanami_kyoko.html">โปรไฟล์ (Profile)</a>
             </div>
           </div>
         </article>
@@ -127,7 +160,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>22</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>MikiBlackqueen</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Rock, Pop, EDM and Metal</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU VCV / DiffSinger</span></div>
             </div>
@@ -149,7 +182,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>17</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>TangmoThipphawan</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Pop, EDM, Classics</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU CVVC / DiffSinger</span></div>
             </div>
@@ -171,7 +204,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>19</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>SunZERO5</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Pop / EDM / Classics</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU CVVC / DiffSinger</span></div>
             </div>
@@ -183,7 +216,7 @@
         <article class="vcard" data-tags="all">
           <div class="vcard-media">
             <img src="assets/images/voicebanks/full/Thitiya Anantanetr.png" alt="Thitiya Anantanetr" loading="lazy" onerror="this.src='assets/images/voicebanks/Thitiya Anantanetr.png'">
-            <span class="status status-active">ACTIVE</span>
+            <span class="badge-staff">🛡️ The DELTA SYNTH\'s Staff</span>
             <span class="num">THIT</span>
           </div>
           <div class="vcard-body">
@@ -193,7 +226,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>24</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Thitiya Thai Pinpong</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Ballad / Acoustic / R&B</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU VCCV / DiffSinger</span></div>
             </div>
@@ -229,7 +262,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>15</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Natcha Chanakit</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Pop / EDM / Classics</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -251,7 +284,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>42</span></div>
               <div><b>เพศ (Gender)</b><span>Asexual</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>DELTA SYNTH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Folk / Acoustic</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU CVVC</span></div>
             </div>
@@ -273,7 +306,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>???</span></div>
               <div><b>เพศ (Gender)</b><span>???</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Mimee CH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Pop / EDM / Classics</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -295,7 +328,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>19</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span></span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Pop / EDM / Classics</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU CVVC</span></div>
             </div>
@@ -317,7 +350,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>19</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>DELTA SYNTH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Trance / Progressive House</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -339,7 +372,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>21</span></div>
               <div><b>เพศ (Gender)</b><span>LGBTQ</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>DELTA SYNTH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Afrobeat / Tropical House</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -361,7 +394,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>24</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>DELTA SYNTH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Indie Rock / Post Punk</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -397,7 +430,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>22</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>DELTA SYNTH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Rock / Metal</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU VCV</span></div>
             </div>
@@ -419,7 +452,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>21</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>DELTA SYNTH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Pop / EDM / Classics</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -441,7 +474,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>10</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Seriku</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Rock, Country, Metal</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU VCV</span></div>
             </div>
@@ -477,7 +510,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>80</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Boonsree Wongyai</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Rock, Country, Metal</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU</span></div>
             </div>
@@ -499,7 +532,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>25</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Busthor1512</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Rock / Metal / Jazz</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -521,7 +554,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>25</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Mimee CH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Pop / EDM / Classics</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU VCV</span></div>
             </div>
@@ -543,7 +576,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>24</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Miss Choi</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Pop / EDM / Classics</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU VCV</span></div>
             </div>
@@ -579,7 +612,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>22</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>ARZB Studio & DELTA SYNTH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Hip-Hop / Trap</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -601,7 +634,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>22</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>ArunP</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>EDM Pop</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -623,7 +656,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>17</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>DELTA SYNTH Partner</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>J-Pop / Ballad</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU VCV</span></div>
             </div>
@@ -645,7 +678,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>20</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Wachi TH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Any</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -667,7 +700,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>22</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>DELTA SYNTH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Alternative / Rock</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU VCV</span></div>
             </div>
@@ -689,7 +722,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>15</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Fuwari Bento CH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Pop / Acoustic</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU CVVC</span></div>
             </div>
@@ -700,23 +733,23 @@
         </article>
         <article class="vcard" data-tags="all">
           <div class="vcard-media">
-            <img src="assets/images/voicebanks/full/Kira.png" alt="Kira" loading="lazy" onerror="this.src='assets/images/voicebanks/Kira.png'">
-            <span class="status status-active">ACTIVE</span>
-            <span class="num">KIRA</span>
+            <img src="assets/images/voicebanks/full/Andromeda.png" alt="Andromeda" loading="lazy" onerror="this.src='assets/images/voicebanks/Andromeda.png'">
+            <span class="status status-upcoming" style="background: #ffaa00; color: #000;">⏳ รอเปิดตัว</span>
+            <span class="num">ANDR</span>
           </div>
           <div class="vcard-body">
-            <h3>Kira</h3>
-            <div class="role">คิระ</div>
-            <p class="vcard-bio">เสียงพุ่งเร็ว ทรงพลัง เข้ากับเพลงยูโรบีทและแดนซ์ความเร็วสูง</p>
+            <h3>Andromeda</h3>
+            <div class="role">แอนโดรเมดา</div>
+            <p class="vcard-bio">เสียงร้องล้ำสมัย โทนดิจิทัลทรงเสน่ห์จากจักรวาล TYU Project (สถานะรอเปิดตัวอย่างเป็นทางการ)</p>
             <div class="vcard-stats">
-              <div><b>อายุ (Age)</b><span>18</span></div>
-              <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>DELTA SYNTH</span></div>
-              <div><b>แนวเพลง (Genre)</b><span>Eurobeat / Hi-NRG</span></div>
+              <div><b>อายุ (Age)</b><span>19</span></div>
+              <div><b>เพศ (Gender)</b><span>LGBTQ+</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU & DELTA SYNTH</span></div>
+              <div><b>แนวเพลง (Genre)</b><span>Synthwave / Cyberpunk</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
             <div class="vcard-links">
-              <a class="link-chip" href="singers/kira.html">โปรไฟล์ (Profile)</a>
+              <a class="link-chip" href="singers/andromeda.html">โปรไฟล์ (Profile)</a>
             </div>
           </div>
         </article>
@@ -733,7 +766,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>18</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Papermintty YT CH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Uyasato</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Pop / EDM / Classics</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -745,7 +778,7 @@
         <article class="vcard" data-tags="all">
           <div class="vcard-media">
             <img src="assets/images/voicebanks/full/Miro.png" alt="Miro" loading="lazy" onerror="this.src='assets/images/voicebanks/Miro.png'">
-            <span class="status status-active">ACTIVE</span>
+            <span class="badge-staff">🛡️ The DELTA SYNTH\'s Staff</span>
             <span class="num">MIRO</span>
           </div>
           <div class="vcard-body">
@@ -755,7 +788,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>30</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Nashiamm</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Uyasato</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Bedroom Pop / Indie</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU CVVC</span></div>
             </div>
@@ -777,7 +810,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>???</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Nookang</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Uyasato</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Pop / EDM / Classics</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -799,7 +832,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>15</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>DELTA SYNTH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Uyasato</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Kawaii / Chiptune</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU CVVC</span></div>
             </div>
@@ -821,7 +854,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>16</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Neifu (@neifu.piyachat)</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Uyasato</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Visual Kei / Gothic Rock</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU VCV</span></div>
             </div>
@@ -843,7 +876,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>???</span></div>
               <div><b>เพศ (Gender)</b><span>No gender</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>TYU</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Uyasato</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Space Pop / Synthwave</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -879,7 +912,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>24</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>DELTA SYNTH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Uyasato</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Darkwave / Industrial</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU VCV / DiffSinger</span></div>
             </div>
@@ -901,7 +934,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>19</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>DELTA SYNTH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Uyasato</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Pop Punk / Emo</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU CVVC</span></div>
             </div>
@@ -923,12 +956,12 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>16</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Toshio Guy</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Uyasato</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Denpa / Anime / Kawaii Future Bass</span></div>
               <div><b>เอนจิน (Engine)</b><span>The Professional UTAU</span></div>
             </div>
             <div class="vcard-links">
-              <a class="link-chip" href="singers/kikakowa_usagi.html">โปรไฟล์ (Profile)</a>
+              <a class="link-chip" href="singers/kikokawa_usagi.html">โปรไฟล์ (Profile)</a>
             </div>
           </div>
         </article>
@@ -945,7 +978,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>16</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>KoizumiToru</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Uyasato</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Jazz / Bossa Nova</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU VCV</span></div>
             </div>
@@ -967,7 +1000,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>16</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>【 Moji 】</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Uyasato</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Any</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -989,7 +1022,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>18</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Tonatsuki</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Uyasato</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Rock, Pop, Ballad</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU VCV</span></div>
             </div>
@@ -1011,7 +1044,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>21</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Ferina Synth and Namumi Synth CH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Uyasato</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Trap / Phonk</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -1033,7 +1066,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>20</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>KyoYa☆彡</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Uyasato</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Any</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -1055,7 +1088,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>20</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Ferina</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Uyasato</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Anisong / J-Rock</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -1077,7 +1110,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>20</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>DELTA SYNTH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Uyasato</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Alternative Pop / Emo Rock</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -1135,7 +1168,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>21</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>DELTA SYNTH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>JP Jeerasak</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Synthpop / City Pop</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -1157,7 +1190,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>20</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>DELTA SYNTH</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>JP Jeerasak</span></div>
               <div><b>แนวเพลง (Genre)</b><span>J-Rock / Anisong</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -1193,7 +1226,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>20</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>KhaoSitthiphon</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>JP Jeerasak</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Martial Arts Rock / Chinese Trap</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU / DiffSinger</span></div>
             </div>
@@ -1215,7 +1248,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>23</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>FayChatch adaporn</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>JP Jeerasak</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Pop / EDM / Classics</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU VCCV / DiffSinger</span></div>
             </div>
@@ -1237,7 +1270,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>27</span></div>
               <div><b>เพศ (Gender)</b><span>หญิง (Female)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Nookang</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>JP Jeerasak</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Pop / EDM / Classics</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU VCV</span></div>
             </div>
@@ -1295,7 +1328,7 @@
             <div class="vcard-stats">
               <div><b>อายุ (Age)</b><span>15</span></div>
               <div><b>เพศ (Gender)</b><span>ชาย (Male)</span></div>
-              <div><b>ผู้ให้เสียง (Voicer)</b><span>Ball from the Veloid</span></div>
+              <div><b>ผู้ให้เสียง (Voicer)</b><span>Beem (Veloid)</span></div>
               <div><b>แนวเพลง (Genre)</b><span>Any</span></div>
               <div><b>เอนจิน (Engine)</b><span>UTAU</span></div>
             </div>
@@ -1344,7 +1377,7 @@
               <div><b>เอนจิน (Engine)</b><span>UTAU</span></div>
             </div>
             <div class="vcard-links">
-              <a class="link-chip" href="singers/bew__powerine.html">โปรไฟล์ (Profile)</a>
+              <a class="link-chip" href="singers/bew_powerine.html">โปรไฟล์ (Profile)</a>
             </div>
           </div>
         </article>
@@ -1373,12 +1406,12 @@
         <a href="files.html">ไฟล์โปรเจกต์ (USTX / MIDI / SVP / VSQX)</a>
         <a href="collab.html">คอลแลปส์ (Collaboration)</a>
         <a href="events.html">กิจกรรม (Events)</a>
-        <a href="project.html" class="active">โปรเจกต์ (Projects)</a>
+        <a href="project.html">โปรเจกต์ (Projects)</a>
       </div>
       <div class="footer-links">
         <h4>ช่องทางติดต่อ (Contact)</h4>
         <a href="mailto:delta.vocaloid09378@gmail.com">Gmail (Public)</a>
-        <a href="https://drive.google.com/drive/folders/1tboFHk0sj2Util_1CGBvqEPfV-qqCvMx?usp=drive_link" target="_blank" rel="noopener" style="color:#ff4422;">Master Voicebank Drive</a>
+        <a href="voicebank.html" style="color:#ff4422;">คลังเสียงทั้งหมด (All Voicebanks)</a>
         <a href="#">YouTube — DELTA SYNTH Official</a>
         <a href="#">TikTok — DELTA SYNTH</a>
         <a href="#">X — DELTA SYNTH</a>
@@ -1394,5 +1427,6 @@
 <script src="script.js"></script>
 <script src="js/starfield.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/space-bg.js"></script>
 </body>
 </html>

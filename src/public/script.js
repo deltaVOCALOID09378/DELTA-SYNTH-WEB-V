@@ -13,6 +13,38 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.appendChild(i18nScript);
   }
 
+  // Dynamically load space-bg.js if not already present
+  if (!document.querySelector('script[src*="space-bg.js"]')) {
+    const spaceScript = document.createElement('script');
+    const isSubdir = window.location.pathname.toLowerCase().includes('/singers/');
+    spaceScript.src = isSubdir ? '../js/space-bg.js' : 'js/space-bg.js';
+    spaceScript.defer = true;
+    document.head.appendChild(spaceScript);
+  }
+
+  // Interactive Button Click Ripple Animation
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.btn, .btn-primary, .btn-ghost, .btn-drive, .vb-btn-download, .filter-chip, .link-chip');
+    if (!btn) return;
+
+    const circle = document.createElement('span');
+    const diameter = Math.max(btn.clientWidth, btn.clientHeight);
+    const radius = diameter / 2;
+    const rect = btn.getBoundingClientRect();
+
+    circle.style.width = circle.style.height = `${diameter}px`;
+    circle.style.left = `${e.clientX - rect.left - radius}px`;
+    circle.style.top = `${e.clientY - rect.top - radius}px`;
+    circle.classList.add('btn-ripple');
+
+    const ripple = btn.querySelector('.btn-ripple');
+    if (ripple) ripple.remove();
+
+    btn.appendChild(circle);
+    setTimeout(() => circle.remove(), 600);
+  });
+
+
   const root = document.documentElement;
   const normalizePage = (value) => {
     const path = String(value || '').split(/[?#]/)[0];

@@ -4,11 +4,12 @@
 <!-- 
   Made And Checked By DELTA SYNTH & Gemini AI 
   Original by Patiphat Wongyai (DELTA SYNTH)
+  Revision: 3.2 — Video Showcase & Media Integration
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Uchu Sutori (อุจู สตอรี่) · DELTA SYNTH Official Profile</title>
-<meta name="description" content="ประวัติและข้อมูลคลังเสียง Uchu Sutori สตูดิโอ DELTA SYNTH รองรับ UTAU / DiffSinger (สถานะไพรเวท Private Voicebank)">
+<meta name="description" content="ประวัติและข้อมูลคลังเสียง Uchu Sutori สตูดิโอ DELTA SYNTH รองรับ UTAU / DiffSinger (สถานะ: Ready for Download) พร้อมคลิปวิดีโอผลงานล่าสุด">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230a0b16%22/><path d=%22M15 55 Q30 25 40 55 T65 55 T90 45%22 stroke=%22%234fe3d0%22 stroke-width=%228%22 fill=%22none%22/></svg>">
 <link rel="stylesheet" href="../style.css">
 <script src="https://cdn.tailwindcss.com"></script>
@@ -22,6 +23,19 @@
   .glow-red {
     text-shadow: 0 0 16px rgba(204, 34, 0, 0.7);
   }
+  .video-card-ratio {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+  }
+  .video-card-ratio iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
 </style>
 </head>
 <body class="flex flex-col min-h-screen selection:bg-red-900 selection:text-white relative">
@@ -30,7 +44,7 @@
 <!-- Top Site Header & Navigation -->
 <header class="site-header" style="position: sticky; top:0; z-index: 50; background: rgba(10, 11, 22, 0.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(204,34,0,0.22);">
   <div class="nav" style="max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;">
-    <a href="../index.html" data-i18n="nav_main" class="brand" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff;">
+    <a href="../index.html" class="brand" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff;">
       <span class="brand-mark" style="color: #cc2200; font-size: 26px; font-weight: 900; text-shadow: 0 0 14px rgba(204,34,0,0.8);">Δ</span>
       <div>
         <div style="font-weight: 700; font-size: 17px; letter-spacing: 0.05em;">DELTA SYNTH</div>
@@ -39,21 +53,12 @@
     </a>
     <nav class="nav-links" id="site-navigation" style="display: flex; gap: 20px; font-size: 14px;">
       <a href="../index.html" style="color: #f4f2fb; text-decoration: none;">Main</a>
-      <a href="../about.html" data-i18n="nav_about" style="color: #f4f2fb; text-decoration: none;">About Us</a>
-      <a href="../voicebank.html" data-i18n="nav_voicebank" style="color: #ff4422; font-weight: 600; text-decoration: none;">All Voicebank</a>
-      <a href="../files.html" data-i18n="nav_files" style="color: #f4f2fb; text-decoration: none;">USTX / MIDI / SVP / VSQX</a>
-      <a href="../collab.html" data-i18n="nav_collab" style="color: #f4f2fb; text-decoration: none;">Collaboration</a>
-      <a href="../events.html" data-i18n="nav_events" style="color: #f4f2fb; text-decoration: none;">Events</a>
+      <a href="../about.html" style="color: #f4f2fb; text-decoration: none;">About Us</a>
+      <a href="../voicebank.html" style="color: #ff4422; font-weight: 600; text-decoration: none;">All Voicebank</a>
+      <a href="../files.html" style="color: #f4f2fb; text-decoration: none;">USTX / MIDI / SVP / VSQX</a>
+      <a href="../collab.html" style="color: #f4f2fb; text-decoration: none;">Collaboration</a>
+      <a href="../events.html" style="color: #f4f2fb; text-decoration: none;">Events</a>
     </nav>
-    <!-- Language Switcher Component -->
-    <div class="lang-switcher" id="lang-switcher">
-      <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Select Language">
-        <span class="lang-flag" id="lang-flag">🇹🇭</span>
-        <span class="lang-current" id="lang-current">ภาษาไทย</span>
-        <span class="lang-code-tag" id="lang-code-tag">TH</span>
-      </button>
-      <div class="lang-dropdown" id="lang-dropdown" style="display: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;" role="menu" aria-label="Language selection"></div>
-    </div>
   </div>
 </header>
 
@@ -76,9 +81,9 @@
       <div class="w-full lg:w-1/2 flex justify-center items-center">
         <div class="relative w-full max-w-md lg:max-w-xl flex justify-center items-center">
           <div class="absolute inset-0 bg-red-600/10 rounded-full blur-[90px] pointer-events-none"></div>
-          <img alt="Uchu Sutori" 
+          <img alt="Uchu Sutori (อุจู สตอรี่)" 
                class="relative z-10 w-full h-auto object-contain singer-image hover:scale-[1.03] max-h-[85vh] transition-transform duration-500 drop-shadow-[0_0_35px_rgba(204,34,0,0.35)]" 
-               src="../assets/images/voicebanks/full/Uchu Sutori.png" 
+               src="../assets/images/voicebanks/Uchu Sutori.png" 
                onerror="this.src='../assets/images/voicebanks/Uchu Sutori.png'" />
         </div>
       </div>
@@ -88,8 +93,8 @@
         <div class="glass-panel">
           <div class="border-b border-gray-800/80 pb-6 mb-6">
             <div class="flex items-center gap-3 mb-2">
-              <span class="px-3 py-1 bg-red-950/80 text-red-400 text-xs font-mono font-semibold rounded-full border border-red-600/50 uppercase tracking-wider">🔒 PRIVATE · ไพรเวท</span>
-              <span class="text-xs text-gray-400 font-mono">Official DELTA</span>
+              <span class="px-3 py-1 bg-emerald-950/80 text-emerald-400 text-xs font-mono font-semibold rounded-full border border-emerald-600/50 uppercase tracking-wider">✓ ACTIVE · พร้อมใช้งาน</span>
+              <span class="text-xs text-gray-400 font-mono">The DELTA SYNTH Partner</span>
             </div>
             <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight glow-red mb-1">Uchu Sutori</h1>
             <h2 class="text-lg md:text-xl text-red-400 font-light tracking-wide">อุจู สตอรี่</h2>
@@ -99,15 +104,15 @@
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 mb-8 bg-black/30 p-5 rounded-xl border border-gray-800/50">
             <div>
               <p class="text-xs text-red-400 uppercase tracking-wider font-mono mb-1">Age / อายุ</p>
-              <p class="text-base text-white font-medium">18</p>
+              <p class="text-base text-white font-medium">???</p>
             </div>
             <div>
               <p class="text-xs text-red-400 uppercase tracking-wider font-mono mb-1">Gender / เพศ</p>
-              <p class="text-base text-white font-medium">Genderless</p>
+              <p class="text-base text-white font-medium">Male</p>
             </div>
             <div>
               <p class="text-xs text-red-400 uppercase tracking-wider font-mono mb-1">Voicer / ผู้ให้เสียง</p>
-              <p class="text-base text-white font-medium">DELTA SYNTH</p>
+              <p class="text-base text-white font-medium">TYU</p>
             </div>
             <div>
               <p class="text-xs text-red-400 uppercase tracking-wider font-mono mb-1">Genre / แนวเพลง</p>
@@ -125,16 +130,22 @@
 
           <!-- Official Wiki Character Profile Specs (UTAU Fandom Thailand) -->
           <div class="wiki-details-grid grid grid-cols-2 sm:grid-cols-3 gap-4 mb-8 bg-red-950/20 p-4 rounded-xl border border-red-800/40">
-            <div><span class="text-red-400/80 font-mono block mb-0.5 text-xs">Birthday / วันเกิด</span><span class="text-white text-sm font-medium">30 November</span></div>
+            <div><span class="text-red-400/80 font-mono block mb-0.5 text-xs">Vocal Range / ช่วงเสียง</span><span class="text-white text-sm font-medium">F2 - C5</span></div>
+            <div><span class="text-red-400/80 font-mono block mb-0.5 text-xs">Character Item / ไอเทม</span><span class="text-white text-sm font-medium">ไมโครโฟนสตูดิโอ DELTA</span></div>
+            <div><span class="text-red-400/80 font-mono block mb-0.5 text-xs">Name Meaning / ความหมายชื่อ</span><span class="text-white text-sm font-medium">เอกลักษณ์เสียงร้องเสมือน Uchu Sutori</span></div>
+            <div><span class="text-red-400/80 font-mono block mb-0.5 text-xs">Height & Weight / สัดส่วน</span><span class="text-white text-sm font-medium">ไม่ระบุ (?)</span></div>
+            <div><span class="text-red-400/80 font-mono block mb-0.5 text-xs">Birthday / วันเกิด</span><span class="text-white text-sm font-medium">ไม่ระบุ</span></div>
+            <div><span class="text-red-400/80 font-mono block mb-0.5 text-xs">Related Characters / ตัวละครที่เกี่ยวข้อง</span><span class="text-white text-sm font-medium">Ayanami Hikaru, SUN, DELTA Roster</span></div>
           </div>
 
           <!-- Biography Section -->
           <div class="border-t border-gray-800/60 pt-6 mb-8">
             <h3 class="text-xs text-red-400 uppercase tracking-widest font-mono mb-3">Biography / ประวัติและความเป็นมา</h3>
-            <p class="text-gray-200 font-light leading-relaxed text-base mb-3 font-th">เสียงร้องท่องอวกาศ สดใส กว้างไกล ดั่งจักรวาลอันไร้ขอบเขต</p>
-            <p class="text-gray-400 font-light leading-relaxed text-sm font-en text-red-200/70">Uchu Sutori is a featured virtual singer in the DELTA SYNTH studio roster, delivering high fidelity virtual vocal performances.</p>
+            <p class="text-gray-200 font-light leading-relaxed text-base mb-3 font-th">The DELTA SYNTH Partner and The First person of The most prominent disciple of DELTA SYNTH มาพร้อมผ้าพันคอลายเปียโนสุดไฮเทคที่พาเหาะเหินเดินอากาศได้อย่างอิสระ โทนเสียงท่องอวกาศสุดล้ำ</p>
+            <p class="text-gray-400 font-light leading-relaxed text-sm font-en text-red-200/70">Uchu Sutori is an official featured virtual singer of DELTA SYNTH studio, providing high quality expressive vocals tailored for modern vocal synthesis.</p>
           </div>
 
+          
           <!-- Audio Demo Player -->
           <div class="border-t border-gray-800/60 pt-6 mb-8">
             <h3 class="text-xs text-red-400 uppercase tracking-widest font-mono mb-3">Audio Sample / ตัวอย่างเสียงร้อง</h3>
@@ -146,108 +157,141 @@
             </div>
           </div>
 
-                                                  <!-- Individual Voicebank Archives & Downloads -->
+          
+          <!-- Featured Videos Section (Max 3 Clips) -->
+          <div class="border-t border-gray-800/60 pt-6 mb-8">
+            <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+              <h3 class="text-xs text-red-400 uppercase tracking-widest font-mono flex items-center gap-2">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" class="text-red-500"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                <span>Featured Videos / วิดีโอผลงานและคลิปเพลงแนะนำ (สูงสุด 3 คลิป)</span>
+              </h3>
+              <span class="text-[11px] font-mono text-gray-500">Official & Creator Latest Clips</span>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              
+              <div class="bg-black/50 border border-gray-800/80 hover:border-red-500/50 rounded-xl overflow-hidden transition-all duration-300 flex flex-col group shadow-lg">
+                <div class="relative w-full aspect-video bg-black overflow-hidden">
+                  <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/sVHMmBdoy-8" title="New Release All DELTA VOCALOID's UTAU part 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="p-3.5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="text-[10px] text-red-400 font-mono mb-1 truncate flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                      <span>DELTA SYNTH Song</span>
+                    </div>
+                    <h4 class="text-xs font-medium text-gray-200 group-hover:text-white line-clamp-2 leading-snug">New Release All DELTA VOCALOID's UTAU part 1</h4>
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t border-gray-800/60 flex items-center justify-between text-[10.5px] text-gray-400 font-mono">
+                    <span>2022-12-31</span>
+                    <a href="https://www.youtube.com/watch?v=sVHMmBdoy-8" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 font-medium inline-flex items-center gap-1">Watch on YouTube ↗</a>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-black/50 border border-gray-800/80 hover:border-red-500/50 rounded-xl overflow-hidden transition-all duration-300 flex flex-col group shadow-lg">
+                <div class="relative w-full aspect-video bg-black overflow-hidden">
+                  <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/rJrXqLCJLX0" title="【 72 + 2 Thailand UTAU 】 GUMiversary!! GUMI 10th Anniv Medley" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="p-3.5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="text-[10px] text-red-400 font-mono mb-1 truncate flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                      <span>DELTA SYNTH Song</span>
+                    </div>
+                    <h4 class="text-xs font-medium text-gray-200 group-hover:text-white line-clamp-2 leading-snug">【 72 + 2 Thailand UTAU 】 GUMiversary!! GUMI 10th Anniv Medley</h4>
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t border-gray-800/60 flex items-center justify-between text-[10.5px] text-gray-400 font-mono">
+                    <span>2022-07-31</span>
+                    <a href="https://www.youtube.com/watch?v=rJrXqLCJLX0" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 font-medium inline-flex items-center gap-1">Watch on YouTube ↗</a>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-black/50 border border-gray-800/80 hover:border-red-500/50 rounded-xl overflow-hidden transition-all duration-300 flex flex-col group shadow-lg">
+                <div class="relative w-full aspect-video bg-black overflow-hidden">
+                  <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/N_-AhyzitzM" title="【54 Thailand UTAUs】 Wonderful UTAU Songs Rash!!!【UTAUカバー】" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="p-3.5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="text-[10px] text-red-400 font-mono mb-1 truncate flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                      <span>DELTA SYNTH Song</span>
+                    </div>
+                    <h4 class="text-xs font-medium text-gray-200 group-hover:text-white line-clamp-2 leading-snug">【54 Thailand UTAUs】 Wonderful UTAU Songs Rash!!!【UTAUカバー】</h4>
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t border-gray-800/60 flex items-center justify-between text-[10.5px] text-gray-400 font-mono">
+                    <span>2021-02-01</span>
+                    <a href="https://www.youtube.com/watch?v=N_-AhyzitzM" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 font-medium inline-flex items-center gap-1">Watch on YouTube ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+    
+
+          
           <div class="vb-archive-section">
-            <div class="vb-archive-title">
+            <div class="vb-archive-title flex items-center gap-2 mb-4 text-xs text-red-400 font-mono uppercase tracking-wider">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#cc2200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
               <span>คลังเสียงพร้อมดาวน์โหลด (4 รายการ) · VOICEBANK ARCHIVES</span>
             </div>
-            
             <div class="vb-archive-list">
-            <div class="vb-archive-card">
-              <div class="vb-archive-info">
-                <div class="vb-archive-name">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff4422" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  <span>Uchu Sutori TH-EN-JP Pack v.2.0.rar</span>
-                </div>
-                <div class="vb-archive-meta">
-                  <span class="vb-badge vb-badge-engine">UTAU Voicebank</span>
-                  <span class="vb-badge vb-badge-lang">Multi-lingual</span>
-                  <span class="vb-badge vb-badge-size">197.9 MB</span>
+              
+            <div class="vb-archive-card bg-black/40 border border-gray-800/80 hover:border-red-500/40 p-4 rounded-xl flex items-center justify-between gap-4 transition mb-3">
+              <div class="vb-archive-info flex items-center gap-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4422" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <div>
+                  <span class="font-medium text-white text-sm block">Uchu Sutori English Arpasing v.1.0.rar</span>
+                  <span class="text-xs text-gray-400 font-mono">95.2 MB · RAR/ZIP Archive</span>
                 </div>
               </div>
-              <a class="vb-btn-download" 
-                 href="https://drive.google.com/drive/folders/1tboFHk0sj2Util_1CGBvqEPfV-qqCvMx?usp=drive_link" 
-                 target="_blank" 
-                 rel="noopener noreferrer"
-                 title="ดาวน์โหลด Uchu Sutori TH-EN-JP Pack v.2.0.rar">
-                <span>⚡ ดาวน์โหลด</span>
+              <a href="https://drive.google.com/file/d/18jcW2MGeavMZN3oW79n3ymzXGPRl0FCT/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 bg-red-600/20 hover:bg-red-600 border border-red-500/40 hover:border-red-500 text-red-200 hover:text-white rounded-lg text-xs font-mono transition flex items-center gap-1.5">
+                <span>Download</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               </a>
             </div>
-            <div class="vb-archive-card">
-              <div class="vb-archive-info">
-                <div class="vb-archive-name">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff4422" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  <span>Uchu Sutori English Arpasing v.1.0.rar</span>
-                </div>
-                <div class="vb-archive-meta">
-                  <span class="vb-badge vb-badge-engine">UTAU Arpasing</span>
-                  <span class="vb-badge vb-badge-lang">English</span>
-                  <span class="vb-badge vb-badge-size">95.2 MB</span>
+            <div class="vb-archive-card bg-black/40 border border-gray-800/80 hover:border-red-500/40 p-4 rounded-xl flex items-center justify-between gap-4 transition mb-3">
+              <div class="vb-archive-info flex items-center gap-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4422" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <div>
+                  <span class="font-medium text-white text-sm block">Uchu Sutori JPN VCV v.1.0.rar</span>
+                  <span class="text-xs text-gray-400 font-mono">80.4 MB · RAR/ZIP Archive</span>
                 </div>
               </div>
-              <a class="vb-btn-download" 
-                 href="https://drive.google.com/drive/folders/1tboFHk0sj2Util_1CGBvqEPfV-qqCvMx?usp=drive_link" 
-                 target="_blank" 
-                 rel="noopener noreferrer"
-                 title="ดาวน์โหลด Uchu Sutori English Arpasing v.1.0.rar">
-                <span>⚡ ดาวน์โหลด</span>
+              <a href="https://drive.google.com/file/d/1dYpak5j3H__HdeDABHJrwmZg53T8hLaE/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 bg-red-600/20 hover:bg-red-600 border border-red-500/40 hover:border-red-500 text-red-200 hover:text-white rounded-lg text-xs font-mono transition flex items-center gap-1.5">
+                <span>Download</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               </a>
             </div>
-            <div class="vb-archive-card">
-              <div class="vb-archive-info">
-                <div class="vb-archive-name">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff4422" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  <span>Uchu Sutori JPN VCV v.1.0.rar</span>
-                </div>
-                <div class="vb-archive-meta">
-                  <span class="vb-badge vb-badge-engine">UTAU VCV</span>
-                  <span class="vb-badge vb-badge-lang">Japanese</span>
-                  <span class="vb-badge vb-badge-size">80.4 MB</span>
+            <div class="vb-archive-card bg-black/40 border border-gray-800/80 hover:border-red-500/40 p-4 rounded-xl flex items-center justify-between gap-4 transition mb-3">
+              <div class="vb-archive-info flex items-center gap-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4422" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <div>
+                  <span class="font-medium text-white text-sm block">Uchu Sutori JPN VCV v.2.0.rar</span>
+                  <span class="text-xs text-gray-400 font-mono">57.1 MB · RAR/ZIP Archive</span>
                 </div>
               </div>
-              <a class="vb-btn-download" 
-                 href="https://drive.google.com/drive/folders/1tboFHk0sj2Util_1CGBvqEPfV-qqCvMx?usp=drive_link" 
-                 target="_blank" 
-                 rel="noopener noreferrer"
-                 title="ดาวน์โหลด Uchu Sutori JPN VCV v.1.0.rar">
-                <span>⚡ ดาวน์โหลด</span>
+              <a href="https://drive.google.com/file/d/10Qo1QOG7r7lB8HLCJqsSJtimE3sIOGr3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 bg-red-600/20 hover:bg-red-600 border border-red-500/40 hover:border-red-500 text-red-200 hover:text-white rounded-lg text-xs font-mono transition flex items-center gap-1.5">
+                <span>Download</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               </a>
             </div>
-            <div class="vb-archive-card">
-              <div class="vb-archive-info">
-                <div class="vb-archive-name">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff4422" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  <span>Uchu Sutori JPN VCV v.2.0.rar</span>
-                </div>
-                <div class="vb-archive-meta">
-                  <span class="vb-badge vb-badge-engine">UTAU VCV</span>
-                  <span class="vb-badge vb-badge-lang">Japanese</span>
-                  <span class="vb-badge vb-badge-size">57.1 MB</span>
+            <div class="vb-archive-card bg-black/40 border border-gray-800/80 hover:border-red-500/40 p-4 rounded-xl flex items-center justify-between gap-4 transition mb-3">
+              <div class="vb-archive-info flex items-center gap-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4422" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <div>
+                  <span class="font-medium text-white text-sm block">Uchu Sutori TH-EN-JP Pack v.2.0.rar</span>
+                  <span class="text-xs text-gray-400 font-mono">197.9 MB · RAR/ZIP Archive</span>
                 </div>
               </div>
-              <a class="vb-btn-download" 
-                 href="https://drive.google.com/drive/folders/1tboFHk0sj2Util_1CGBvqEPfV-qqCvMx?usp=drive_link" 
-                 target="_blank" 
-                 rel="noopener noreferrer"
-                 title="ดาวน์โหลด Uchu Sutori JPN VCV v.2.0.rar">
-                <span>⚡ ดาวน์โหลด</span>
+              <a href="https://drive.google.com/file/d/12LgJ3rEROqFqrsrqo6rVqQEiE2AKA2gD/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 bg-red-600/20 hover:bg-red-600 border border-red-500/40 hover:border-red-500 text-red-200 hover:text-white rounded-lg text-xs font-mono transition flex items-center gap-1.5">
+                <span>Download</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               </a>
             </div>
-            </div>
-
-            <div style="margin-top: 24px; text-align: center;">
-              <a class="btn-drive" 
-                 href="https://drive.google.com/drive/folders/1tboFHk0sj2Util_1CGBvqEPfV-qqCvMx?usp=drive_link" 
-                 target="_blank" 
-                 rel="noopener noreferrer">
-                <span>📂 เข้าสู่คลังไดรฟ์หลัก DELTA SYNTH Voicebank Hub →</span>
-              </a>
-              <p style="margin-top: 10px; font-size: 12px; color: #a0a0a0;">
-                เข้าถึงโฟลเดอร์รวมทั้งหมดบน <a href="https://drive.google.com/drive/folders/1tboFHk0sj2Util_1CGBvqEPfV-qqCvMx?usp=drive_link" target="_blank" rel="noopener noreferrer" style="color: #ff5533; text-decoration: underline;">Official Google Drive Voicebank Repository</a>
-              </p>
             </div>
           </div>
+            
+
         </div>
       </div>
     </div>
@@ -255,51 +299,32 @@
 </main>
 
 <!-- Unified Site Footer -->
-<footer class="site-footer" style="background: #05060c; border-top: 1px solid rgba(204,34,0,0.2); padding: 48px 0 24px; margin-top: 40px;">
-  <div class="wrap" style="max-width: 1180px; margin: 0 auto; padding: 0 24px;">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; margin-bottom: 32px;">
-      <div>
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-          <span style="color: #cc2200; font-size: 22px; font-weight: bold;">Δ</span>
-          <span style="font-weight: 700; color: #fff;">DELTA SYNTH</span>
-        </div>
-        <p style="font-size: 13.5px; color: #9c97b8; line-height: 1.6;">สตูดิโอพัฒนาคลังเสียงร้องเสมือนสัญชาติไทย ก่อตั้งขึ้นในปี ค.ศ. 2019 สรรค์สร้างคลังเสียง UTAU และ DiffSinger AI พร้อมแจกจ่ายไฟล์โปรเจกต์ดนตรีฟรีเพื่อทุกคน</p>
-      </div>
-      <div>
-        <h4 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #cc2200; margin-bottom: 12px;">Sitemap</h4>
-        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #9c97b8;">
-          <a href="../index.html" class="hover:text-white transition">Main (หน้าแรก)</a>
-          <a href="../about.html" class="hover:text-white transition">About Us (เกี่ยวกับเรา)</a>
-          <a href="../voicebank.html" class="hover:text-white transition">All Voicebank (คลังเสียงทั้งหมด)</a>
-          <a href="../files.html" class="hover:text-white transition">USTX / MIDI / SVP / VSQX (ไฟล์เพลง)</a>
-          <a href="../collab.html" class="hover:text-white transition">Collaboration (โปรเจกต์ร่วม)</a>
-          <a href="../events.html" class="hover:text-white transition">Events (กิจกรรม)</a>
+<footer class="site-footer" style="background: rgba(8, 9, 18, 0.95); border-top: 1px solid rgba(204,34,0,0.25); padding: 48px 0 24px; margin-top: 60px;">
+  <div style="max-width: 1180px; margin: 0 auto; padding: 0 24px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 24px; margin-bottom: 24px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="color: #cc2200; font-size: 24px; font-weight: 900;">Δ</span>
+        <div>
+          <div style="font-weight: 700; color: #fff;">DELTA SYNTH</div>
+          <small style="color: #888;">VOCAL SYNTHESIS STUDIO</small>
         </div>
       </div>
-      <div>
-        <h4 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #cc2200; margin-bottom: 12px;">Contact & Community</h4>
-        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #9c97b8;">
-          <a href="mailto:delta.vocaloid09378@gmail.com" class="hover:text-white transition">Gmail: delta.vocaloid09378@gmail.com</a>
-          <a href="https://drive.google.com/drive/folders/1tboFHk0sj2Util_1CGBvqEPfV-qqCvMx?usp=drive_link" target="_blank" rel="noopener" class="text-red-400 hover:text-red-300 transition font-medium">Google Drive Voicebanks Hub</a>
-          <a href="#" class="hover:text-white transition">YouTube: DELTA SYNTH Official</a>
-          <a href="#" class="hover:text-white transition">TikTok: @deltasynth</a>
-          <a href="#" class="hover:text-white transition">X: @deltasynth</a>
-        </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #aaa;">
+        <a href="../index.html" class="hover:text-white transition">Main</a>
+        <a href="../voicebank.html" class="hover:text-white transition">All Voicebank</a>
+        <a href="https://www.youtube.com/@deltaSYNTH0320" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">YouTube (@deltaSYNTH0320)</a>
+        <a href="https://www.tiktok.com/@deltavocaloid" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">TikTok (@deltavocaloid)</a>
+        <a href="https://ko-fi.com/deltavocaloid" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Ko-fi</a>
+        <a href="https://patiphatwongyai.wixsite.com/deltasynth" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Wix (Original)</a>
+        <a href="https://deltavocaloid09378.github.io/DELTA-SYNTH-WEB-V/index.html" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub Platform</a>
       </div>
     </div>
-    <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: #6f6b8c;">
-      <span>© Since 2019 — DELTA SYNTH Studio. All rights reserved.</span>
-      <span>Made And Checked By DELTA SYNTH & Gemini AI</span>
+    <div style="text-align: center; font-size: 12px; color: #666; font-family: monospace;">
+      © 2019 - 2026 DELTA SYNTH. All rights reserved. Made with passion in Thailand.
     </div>
   </div>
 </footer>
 
-<script src="../js/starfield.js"></script>
-<script>
-  if (typeof Starfield !== 'undefined') {
-    new Starfield('space-bg');
-  }
-</script>
-  <script src="../js/i18n.js"></script>
+<script src="../js/space-bg.js"></script>
 </body>
 </html>

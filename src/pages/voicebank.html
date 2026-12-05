@@ -2,19 +2,13 @@
 <html lang="th">
 <head>
 <!-- 
-  ==========================================================================
-  1. วัน/เดือน/ปี ที่ดำเนินการแก้ไข: 21 ตุลาคม พ.ศ. 2569 (21 October 2026)
-  2. ชื่อไฟล์โค้ด: voicebank.html
-  3. ลำดับเวอร์ชันของไฟล์: Version 1.2
-  4. เครดิตผู้สร้าง: Made And Checked By DELTA SYNTH & All Code Agentic AI Engine [ Original by Patiphat Wongyai (DELTA SYNTH) ]
-  5. ตำแหน่งที่จัดวางไฟล์: /voicebank.html (Root Directory)
-  6. รายละเอียดการแก้ไขงาน: อัปเดตชื่อนักร้อง คำอ่านภาษาไทย ผู้ให้เสียงร้องต้นฉบับ (Voicer) และสังกัดทั้ง 55 รายการให้ถูกต้องตรงตามฐานข้อมูลสารานุกรม DELTA SYNTH 100%
-  ==========================================================================
+  Made And Checked By DELTA SYNTH & Gemini AI 
+  Original by Patiphat Wongyai (DELTA SYNTH)
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All Voicebank · DELTA SYNTH | คลังเสียงร้องเสมือนทั้งหมด</title>
-<meta name="description" content="DELTA SYNTH Voicebank Repository — รวมคลังเสียงร้องเสมือน 55 ตัวละคร สำหรับ OpenUtau, DiffSinger AI และ UTAU ดาวน์โหลดฟรี">
+<meta name="description" content="DELTA SYNTH Voicebank Repository — รวมคลังเสียงร้องเสมือน 54 ตัวละคร สำหรับ OpenUtau, DiffSinger AI และ UTAU ดาวน์โหลดฟรี">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230d0d0d%22/><path d=%22M15 55 Q30 25 40 55 T65 55 T90 45%22 stroke=%22%23cc2200%22 stroke-width=%228%22 fill=%22none%22/></svg>">
 <link rel="stylesheet" href="style.css">
 
@@ -22,14 +16,14 @@
 /* ==========================================================================
    DELTA SYNTH Official Voicebank Roster — Modern Studio Enhancements
    Gimmick Clickable Cards, Live Filters & Cyber Aesthetic
-   Made And Checked By DELTA SYNTH & All Code Agentic AI Engine
+   Made And Checked By DELTA SYNTH & Gemini AI
    ========================================================================== */
 
 :root {
-  --accent-glow: rgba(204, 34, 0, 0.55);
-  --cyan-glow: rgba(255, 68, 34, 0.45);
+  --accent-glow: rgba(204, 34, 0, 0.45);
+  --cyan-glow: rgba(79, 227, 208, 0.4);
   --gold-glow: rgba(251, 191, 36, 0.55);
-  --purple-glow: rgba(204, 34, 0, 0.35);
+  --purple-glow: rgba(192, 132, 252, 0.45);
 }
 
 /* Page Hero Waveform Decoration */
@@ -156,7 +150,7 @@
               0 0 16px -2px var(--cyan-glow);
 }
 .vcard:focus-visible {
-  outline: 2px solid #FF4422;
+  outline: 2px solid #4fe3d0;
   outline-offset: 4px;
 }
 
@@ -183,16 +177,16 @@
   position: absolute !important;
   top: 10px !important;
   left: 10px !important;
-  right: 10px !important;
-  width: calc(100% - 20px) !important;
+  right: auto !important;
+  bottom: auto !important;
   display: flex !important;
-  flex-direction: row !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  gap: 8px !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 5px !important;
   z-index: 10 !important;
   pointer-events: none !important;
-  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* Status Badge — Cleanly Anchored to Top-Left Corner */
@@ -250,26 +244,17 @@
 .vcard-media .affil-badge,
 .vcard-media .vcard-top-badges .affil-badge {
   position: static !important;
-  top: auto !important;
-  left: auto !important;
-  right: auto !important;
-  bottom: auto !important;
-  margin: 0 0 0 auto !important; /* Automatic left margin pushes to the far right corner */
+  margin: 0 !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 4px !important;
-  padding: 4px 10px !important;
+  padding: 3.5px 9px !important;
   border-radius: 999px !important;
   font-size: 10px !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
   font-family: var(--font-mono, monospace) !important;
-  letter-spacing: 0.03em !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+  letter-spacing: 0.04em !important;
   white-space: nowrap !important;
-  line-height: 1.25 !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
-  flex-shrink: 0 !important;
 }
 .affil-official {
   background: rgba(40, 10, 6, 0.88) !important;
@@ -309,9 +294,20 @@
 
 @media (max-width: 320px) {
   .vcard-media .vcard-top-badges {
-    flex-wrap: wrap !important;
-    gap: 4px !important;
-  }
+  position: absolute !important;
+  top: 10px !important;
+  left: 10px !important;
+  right: auto !important;
+  bottom: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 5px !important;
+  z-index: 10 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
   .vcard-media .vcard-top-badges .status,
   .vcard-media .vcard-top-badges .affil-badge {
     font-size: 9.5px !important;
@@ -348,44 +344,32 @@
 
 </head>
 <body>
+<canvas id="space-bg"></canvas>
 <header class="site-header">
   <div class="nav">
     <a href="index.html" class="brand">
       <span class="brand-mark">&#916;</span>
       <span>DELTA SYNTH<small>VOCAL SYNTHESIS STUDIO</small></span>
     </a>
-        <div style="display: flex; align-items: center; gap: 16px;">
-      <nav class="nav-links" id="site-navigation" aria-label="เมนูหลัก">
-        <a href="index.html" data-i18n="nav_main">Main</a>
-        <a href="about.html" data-i18n="nav_about">About Us</a>
-        <a href="voicebank.html" class="active" data-i18n="nav_voicebank">All Voicebank</a>
-        <a href="files.html" data-i18n="nav_files">USTX / MIDI / SVP / VSQX</a>
-        <a href="collab.html" data-i18n="nav_collab">Collaboration</a>
-        <a href="events.html" data-i18n="nav_events">Events</a>
-      </nav>
-
-      <!-- Language Switcher Component -->
-      <div class="lang-switcher" id="lang-switcher">
-        <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Select Language">
-          <span class="lang-flag" id="lang-flag">🇹🇭</span>
-          <span class="lang-current" id="lang-current">ภาษาไทย</span>
-          <span class="lang-code-tag" id="lang-code-tag">TH</span>
-        </button>
-        <div class="lang-dropdown" id="lang-dropdown" style="display: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;" role="menu" aria-label="Language selection"></div>
-      </div>
-
-      <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-label="เปิดเมนูนำทาง" data-i18n-aria="nav_toggle_open">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M1 4H17M1 9H17M1 14H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </button>
-    </div>
+    <nav class="nav-links" id="site-navigation">
+      <a href="index.html">Main</a>
+      <a href="about.html">About Us</a>
+      <a href="voicebank.html" class="active">All Voicebank</a>
+      <a href="files.html">USTX / MIDI / SVP / VSQX</a>
+      <a href="collab.html">Collaboration</a>
+      <a href="events.html">Events</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M1 4H17M1 9H17M1 14H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 <main id="main-content">
 <section class="page-hero">
   <div class="wrap">
-    <span class="crumb" data-i18n="vb_hero_crumb">DELTA SYNTH / All Voicebank</span>
-    <h1 data-i18n="vb_hero_title">คลังเสียงทั้งหมด<br>ของ DELTA SYNTH</h1>
-    <p class="lead" style="max-width:680px;" data-i18n="vb_hero_desc">Voicebank repository of all 55 characters. OpenUtau and DiffSinger AI ready with complete profiles, audio samples, and studio classifications.</p>
+    <span class="crumb">DELTA SYNTH / All Voicebank</span>
+    <h1>คลังเสียงทั้งหมด<br>ของ DELTA SYNTH</h1>
+    <p class="lead" style="max-width:680px;">Voicebank repository of all 55 characters. OpenUtau and DiffSinger AI ready with complete profiles, audio samples, and studio classifications.</p>
     <div class="hero-waveform">
       <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
@@ -397,27 +381,27 @@
 
     <div class="filter-hub">
     <div class="filter-search-box">
-      <input type="text" class="filter-search-input" id="singerSearchInput" placeholder="🔍 ค้นหาชื่อนักร้อง (ไทย / อังกฤษ), แนวเพลง, หรือผู้ให้เสียง..." data-i18n-placeholder="vb_search_placeholder" autocomplete="off">
+      <input type="text" class="filter-search-input" id="singerSearchInput" placeholder="🔍 ค้นหาชื่อนักร้อง (ไทย / อังกฤษ), แนวเพลง, หรือผู้ให้เสียง..." autocomplete="off">
     </div>
     <div class="filter-rows-wrapper">
       <div class="filter-sub-row">
-        <span class="filter-sub-label" data-i18n="vb_label_status">สถานะ:</span>
-        <button class="filter-chip active" data-filter="all" data-i18n="vb_chip_all">ทั้งหมด (55)</button>
+        <span class="filter-sub-label">สถานะ:</span>
+        <button class="filter-chip active" data-filter="all">ทั้งหมด (55)</button>
         <button class="filter-chip" data-filter="official-release">✓ เป็นทางการ (Active)</button>
-        <button class="filter-chip" data-filter="upcoming" data-i18n="vb_chip_upcoming">⏳ รอเปิดตัว (Upcoming)</button>
-        <button class="filter-chip" data-filter="private" data-i18n="vb_chip_private">🔒 ไพรเวท (Private)</button>
+        <button class="filter-chip" data-filter="upcoming">⏳ รอเปิดตัว (Upcoming)</button>
+        <button class="filter-chip" data-filter="private">🔒 ไพรเวท (Private)</button>
       </div>
       <div class="filter-sub-row">
-        <span class="filter-sub-label" data-i18n="vb_label_affil">สังกัด:</span>
+        <span class="filter-sub-label">สังกัด:</span>
         <button class="filter-chip" data-filter="official-delta">Δ Official DELTA</button>
         <button class="filter-chip" data-filter="partner">🤝 OpenUtau Partner</button>
         <button class="filter-chip" data-filter="collab">👑 Major Collab</button>
       </div>
       <div class="filter-sub-row">
-        <span class="filter-sub-label" data-i18n="vb_label_category">หมวดหมู่:</span>
-        <button class="filter-chip" data-filter="female" data-i18n="vb_chip_female">หญิง (Female · 16)</button>
-        <button class="filter-chip" data-filter="lgbtq" data-i18n="vb_chip_lgbtq">LGBTQ (5)</button>
-        <button class="filter-chip" data-filter="male" data-i18n="vb_chip_male">ชาย (Male)</button>
+        <span class="filter-sub-label">หมวดหมู่:</span>
+        <button class="filter-chip" data-filter="female">หญิง (Female · 16)</button>
+        <button class="filter-chip" data-filter="lgbtq">LGBTQ (5)</button>
+        <button class="filter-chip" data-filter="male">ชาย (Male)</button>
         <button class="filter-chip" data-filter="th">TH</button>
         <button class="filter-chip" data-filter="jp">JP</button>
         <button class="filter-chip" data-filter="en">EN</button>
@@ -426,14 +410,10 @@
     </div>
   </div>
     <div class="roster" id="voicebankRoster">
-      <!-- 01. Ayanami Hikaru -->
-      <article class="vcard" data-tags="jp,th,en,ai,official-release,collab,official-delta,male" data-profile="singers/ayanami_hikaru.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Ayanami Hikaru">
+      <article class="vcard" data-tags="jp,th,en,ai,official-release,collab,male" data-profile="singers/ayanami_hikaru.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Ayanami Hikaru">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Ayanami Hikaru.png" alt="Ayanami Hikaru" loading="lazy" onerror="this.src='assets/images/voicebanks/Ayanami Hikaru.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-collab">👑 Major Collab</span>
-          </div>
+          <div class="vcard-top-badges"><span class="badge-ceo">★ CEO Agent</span></div>
           <span class="num">01</span>
         </div>
         <div class="vcard-body">
@@ -461,15 +441,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 02. Ayanami Kyoko -->
       <article class="vcard" data-tags="jp,th,en,ai,official-release,collab,lgbtq" data-profile="singers/ayanami_kyoko.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Ayanami Kyoko">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Ayanami Kyoko.png" alt="Ayanami Kyoko" loading="lazy" onerror="this.src='assets/images/voicebanks/Ayanami Kyoko.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-collab">👑 Major Collab</span>
-          </div>
+          <div class="vcard-top-badges"><span class="badge-ceo">★ CEO Agent</span></div>
           <span class="num">02</span>
         </div>
         <div class="vcard-body">
@@ -479,9 +454,9 @@
               <div class="role">อายานามิ เคียวโกะ</div>
             </div>
           </div>
-          <p class="vcard-bio">นักร้องจากโปรเจกต์ All DELTA's Voice Acting เสียงทรงพลังในช่วงสูง ทดสอบ DiffSinger AI ร่วมกับ Printmov</p>
+          <p class="vcard-bio">นักร้องหญิงจากโปรเจกต์ All DELTA's Voice Acting เสียงทรงพลังในช่วงสูง ทดสอบ DiffSinger AI ร่วมกับ Printmov</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>23 (ร่างต้น 65)</span></div>
+            <div><b>Age</b><span>19</span></div>
             <div><b>Gender</b><span class="gender-lgbtq">LGBTQ</span></div>
             <div><b>Voicer</b><span>DELTA SYNTH</span></div>
             <div><b>Genre</b><span>Pop / Rock / Ballad</span></div>
@@ -497,15 +472,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 03. SUN -->
       <article class="vcard" data-tags="th,en,ai,official-release,official-delta,male" data-profile="singers/sun.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ SUN">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/SUN.png" alt="SUN" loading="lazy" onerror="this.src='assets/images/voicebanks/SUN.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">03</span>
         </div>
         <div class="vcard-body">
@@ -519,7 +489,7 @@
           <div class="vcard-stats">
             <div><b>Age</b><span>19</span></div>
             <div><b>Gender</b><span class="gender-male">Male</span></div>
-            <div><b>Voicer</b><span>Sun Zero5 (SunZERO5)</span></div>
+            <div><b>Voicer</b><span>Sun Zero5</span></div>
             <div><b>Genre</b><span>Rock / EDM / Synthwave</span></div>
             <div><b>Engine</b><span>UTAU CVVC / DiffSinger</span></div>
             <div><b>Language</b><span>Thai, English</span></div>
@@ -533,15 +503,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 04. Guren Kani -->
       <article class="vcard" data-tags="jp,th,ai,official-release,official-delta,male" data-profile="singers/guren_kani.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Guren Kani">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Guren Kani.png" alt="Guren Kani" loading="lazy" onerror="this.src='assets/images/voicebanks/Guren Kani.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">04</span>
         </div>
         <div class="vcard-body">
@@ -569,15 +534,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 05. Kochujang -->
       <article class="vcard" data-tags="th,en,ai,official-release,official-delta,female" data-profile="singers/kochujang.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Kochujang">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Kochujang.png" alt="Kochujang" loading="lazy" onerror="this.src='assets/images/voicebanks/Kochujang.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">05</span>
         </div>
         <div class="vcard-body">
@@ -589,9 +549,9 @@
           </div>
           <p class="vcard-bio">เสียงหวานใสผสมความเปรี้ยวซ่า เหมาะสำหรับเพลงป๊อปและแดนซ์สไตล์โมเดิร์น</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>17</span></div>
+            <div><b>Age</b><span>18</span></div>
             <div><b>Gender</b><span class="gender-female">Female</span></div>
-            <div><b>Voicer</b><span>TangmoThipawan (TangmoThipphawan)</span></div>
+            <div><b>Voicer</b><span>TangmoThipawan</span></div>
             <div><b>Genre</b><span>K-Pop / Dance / Electro</span></div>
             <div><b>Engine</b><span>UTAU CVVC / DiffSinger</span></div>
             <div><b>Language</b><span>Thai, Korean, English</span></div>
@@ -605,15 +565,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 06. Thitiya Anantanetr -->
       <article class="vcard" data-tags="th,en,ai,official-release,official-delta,male" data-profile="singers/thitiya_anantanetr.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Thitiya Anantanetr">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Thitiya Anantanetr.png" alt="Thitiya Anantanetr" loading="lazy" onerror="this.src='assets/images/voicebanks/Thitiya Anantanetr.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="badge-staff">🛡️ The DELTA SYNTH's Staff</span></div>
           <span class="num">06</span>
         </div>
         <div class="vcard-body">
@@ -625,9 +580,9 @@
           </div>
           <p class="vcard-bio">เสียงร้องนุ่มละมุน ถ่ายทอดอารมณ์เพลงช้าได้อย่างลึกซึ้งและมีความเป็นธรรมชาติสูง</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>24</span></div>
+            <div><b>Age</b><span>21</span></div>
             <div><b>Gender</b><span class="gender-male">Male</span></div>
-            <div><b>Voicer</b><span>ThitiyaThai Phinphong (Thitiya Thai Pinpong)</span></div>
+            <div><b>Voicer</b><span>ThitiyaThai Phinphong</span></div>
             <div><b>Genre</b><span>Ballad / Acoustic / R&B</span></div>
             <div><b>Engine</b><span>UTAU VCCV / DiffSinger</span></div>
             <div><b>Language</b><span>Thai, English</span></div>
@@ -641,21 +596,16 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 07. Arun Kamonlanetr -->
-      <article class="vcard" data-tags="th,ai,private,official-delta,male" data-profile="singers/arun_kamonlanetr.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Arun Kamonlanetr">
+      <article class="vcard" data-tags="th,ai,private,official-delta,male" data-profile="singers/arun_kamonlanetr.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Arun Kamonlanert">
         <div class="vcard-media">
-          <img src="assets/images/voicebanks/full/Arun Kamonlanetr.png" alt="Arun Kamonlanetr" loading="lazy" onerror="this.src='assets/images/voicebanks/Arun Kamonlanetr.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-private">🔒 ไพรเวท</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <img src="assets/images/voicebanks/full/Arun Kamonlanetr.png" alt="Arun Kamonlanert" loading="lazy" onerror="this.src='assets/images/voicebanks/Arun Kamonlanetr.png'">
+          <div class="vcard-top-badges"><span class="status status-private">🔒 Private · DELTA</span></div>
           <span class="num">07</span>
         </div>
         <div class="vcard-body">
           <div class="vcard-header-row">
             <div>
-              <h3>Arun Kamonlanetr</h3>
+              <h3>Arun Kamonlanert</h3>
               <div class="role">อรุณ กมลเนตร</div>
             </div>
           </div>
@@ -677,15 +627,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 08. Bew Powerine -->
       <article class="vcard" data-tags="th,en,ai,official-release,official-delta,female" data-profile="singers/bew__powerine.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Bew Powerine">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Bew  Powerine.png" alt="Bew Powerine" loading="lazy" onerror="this.src='assets/images/voicebanks/Bew  Powerine.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">08</span>
         </div>
         <div class="vcard-body">
@@ -697,7 +642,7 @@
           </div>
           <p class="vcard-bio">น้ำเสียงสว่าง สดใส มีพลัง ให้ความรู้สึกล้ำสมัยสไตล์ Sci-Fi และ Cyberpunk</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>11</span></div>
+            <div><b>Age</b><span>19</span></div>
             <div><b>Gender</b><span class="gender-female">Female</span></div>
             <div><b>Voicer</b><span>Prachada Bew</span></div>
             <div><b>Genre</b><span>Electro / Cyberpunk / Pop</span></div>
@@ -713,15 +658,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 09. Ball Powerine -->
       <article class="vcard" data-tags="th,en,ai,official-release,partner,male" data-profile="singers/ball_powerine.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Ball Powerine">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Ball Powerine.png" alt="Ball Powerine" loading="lazy" onerror="this.src='assets/images/voicebanks/Ball Powerine.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-partner">🤝 OpenUtau Partner</span>
-          </div>
+          <div class="vcard-top-badges"><span class="affil-badge affil-partner">🤝 OpenUtau Partner</span></div>
           <span class="num">09</span>
         </div>
         <div class="vcard-body">
@@ -733,7 +673,7 @@
           </div>
           <p class="vcard-bio">เสียงร้องโทนอบอุ่นและมีน้ำหนัก เข้ากันได้ดีกับดนตรีซินธ์และฟิวเจอร์เบส</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>15</span></div>
+            <div><b>Age</b><span>20</span></div>
             <div><b>Gender</b><span class="gender-male">Male</span></div>
             <div><b>Voicer</b><span>Ball from the Veloid</span></div>
             <div><b>Genre</b><span>Future Bass / Rock</span></div>
@@ -749,15 +689,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 10. Beem Powerine -->
       <article class="vcard" data-tags="th,en,ai,official-release,partner,lgbtq" data-profile="singers/beem_powerine.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Beem Powerine">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Beem Powerine.png" alt="Beem Powerine" loading="lazy" onerror="this.src='assets/images/voicebanks/Beem Powerine.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-partner">🤝 OpenUtau Partner</span>
-          </div>
+          <div class="vcard-top-badges"><span class="affil-badge affil-partner">🤝 OpenUtau Partner</span></div>
           <span class="num">10</span>
         </div>
         <div class="vcard-body">
@@ -769,7 +704,7 @@
           </div>
           <p class="vcard-bio">เสียงใสน่ารัก มีลมหายใจในเสียงร้องที่เด่นชัด เหมาะกับเพลงฟังสบาย</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>15</span></div>
+            <div><b>Age</b><span>18</span></div>
             <div><b>Gender</b><span class="gender-lgbtq">LGBTQ</span></div>
             <div><b>Voicer</b><span>Beem (Veloid)</span></div>
             <div><b>Genre</b><span>Pop / Acoustic</span></div>
@@ -785,29 +720,24 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 11. Shansamorn (Chansamorn) -->
-      <article class="vcard" data-tags="th,ai,official-release,official-delta,male" data-profile="singers/chansamorn.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Shansamorn">
+      <article class="vcard" data-tags="th,ai,official-release,official-delta,male" data-profile="singers/chansamorn.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Chansamorn">
         <div class="vcard-media">
-          <img src="assets/images/voicebanks/full/Chansamorn.png" alt="Shansamorn" loading="lazy" onerror="this.src='assets/images/voicebanks/Chansamorn.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <img src="assets/images/voicebanks/full/Chansamorn.png" alt="Chansamorn" loading="lazy" onerror="this.src='assets/images/voicebanks/Chansamorn.png'">
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">11</span>
         </div>
         <div class="vcard-body">
           <div class="vcard-header-row">
             <div>
-              <h3>Shansamorn</h3>
-              <div class="role">ชาญสมร</div>
+              <h3>Chansamorn</h3>
+              <div class="role">จันทร์สมร</div>
             </div>
           </div>
           <p class="vcard-bio">เสียงขับร้องไทยร่วมสมัย ความละเมียดละไมของวรรณยุกต์ไทยอย่างสมบูรณ์แบบ</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>80</span></div>
+            <div><b>Age</b><span>24</span></div>
             <div><b>Gender</b><span class="gender-male">Male</span></div>
-            <div><b>Voicer</b><span>Mr. Boonsri Wongyai (บุญศรี วงศ์ใหญ่)</span></div>
+            <div><b>Voicer</b><span>DELTA SYNTH</span></div>
             <div><b>Genre</b><span>Traditional / Thai Contemporary</span></div>
             <div><b>Engine</b><span>UTAU VCV / DiffSinger</span></div>
             <div><b>Language</b><span>Thai</span></div>
@@ -821,15 +751,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 12. Kikokawa Usagi -->
       <article class="vcard" data-tags="jp,th,ai,official-release,partner,lgbtq" data-profile="singers/kikakowa_usagi.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Kikokawa Usagi">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Kikakowa Usagi.png" alt="Kikokawa Usagi" loading="lazy" onerror="this.src='assets/images/voicebanks/Kikakowa Usagi.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-partner">🤝 OpenUtau Partner</span>
-          </div>
+          <div class="vcard-top-badges"><span class="affil-badge affil-partner">🤝 OpenUtau Partner</span></div>
           <span class="num">12</span>
         </div>
         <div class="vcard-body">
@@ -857,27 +782,22 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 13. Ahctan -->
       <article class="vcard" data-tags="th,en,ai,official-release,partner,female" data-profile="singers/ahctan.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Ahctan">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Ahctan.png" alt="Ahctan" loading="lazy" onerror="this.src='assets/images/voicebanks/Ahctan.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-partner">🤝 OpenUtau Partner</span>
-          </div>
+          <div class="vcard-top-badges"><span class="affil-badge affil-partner">🤝 OpenUtau Partner</span></div>
           <span class="num">13</span>
         </div>
         <div class="vcard-body">
           <div class="vcard-header-row">
             <div>
               <h3>Ahctan</h3>
-              <div class="role">แอคตัน (อัชตัน)</div>
+              <div class="role">แอคตัน</div>
             </div>
           </div>
           <p class="vcard-bio">โทนเสียงทุ้มนุ่ม เหมาะสำหรับเพลงแนวอินดี้และโลไฟ</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>15</span></div>
+            <div><b>Age</b><span>21</span></div>
             <div><b>Gender</b><span class="gender-female">Female</span></div>
             <div><b>Voicer</b><span>FuOnaKa (Natcha Chanakit)</span></div>
             <div><b>Genre</b><span>Indie / Lo-Fi</span></div>
@@ -893,21 +813,16 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 14. ARZBTV -->
-      <article class="vcard" data-tags="th,en,ai,official-release,collab,male" data-profile="singers/arzbtv.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ ARZBTV">
+      <article class="vcard" data-tags="th,en,ai,official-release,collab,male" data-profile="singers/arzbtv.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ ARZB TV">
         <div class="vcard-media">
-          <img src="assets/images/voicebanks/full/ARZB TV.png" alt="ARZBTV" loading="lazy" onerror="this.src='assets/images/voicebanks/ARZB TV.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-collab">👑 Major Collab</span>
-          </div>
+          <img src="assets/images/voicebanks/full/ARZB TV.png" alt="ARZB TV" loading="lazy" onerror="this.src='assets/images/voicebanks/ARZB TV.png'">
+          <div class="vcard-top-badges"><span class="affil-badge affil-collab">👑 Major Collab</span></div>
           <span class="num">14</span>
         </div>
         <div class="vcard-body">
           <div class="vcard-header-row">
             <div>
-              <h3>ARZBTV</h3>
+              <h3>ARZB TV</h3>
               <div class="role">เออาร์แซดบี ทีวี</div>
             </div>
           </div>
@@ -929,29 +844,24 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 15. Azaya Aika -->
       <article class="vcard" data-tags="jp,th,official-release,partner,female" data-profile="singers/azaya_aika.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Azaya Aika">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Azaya Aika.png" alt="Azaya Aika" loading="lazy" onerror="this.src='assets/images/voicebanks/Azaya Aika.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-partner">🤝 OpenUtau Partner</span>
-          </div>
+          <div class="vcard-top-badges"><span class="affil-badge affil-partner">🤝 OpenUtau Partner</span></div>
           <span class="num">15</span>
         </div>
         <div class="vcard-body">
           <div class="vcard-header-row">
             <div>
               <h3>Azaya Aika</h3>
-              <div class="role">อาซายะ ไอกะ</div>
+              <div class="role">อาซายะ ไอิกะ</div>
             </div>
           </div>
           <p class="vcard-bio">เสียงใส กังวาน ให้ความรู้สึกละมุนในเพลงบัลลาดและป๊อป</p>
           <div class="vcard-stats">
             <div><b>Age</b><span>17</span></div>
             <div><b>Gender</b><span class="gender-female">Female</span></div>
-            <div><b>Voicer</b><span>Aika (DELTA SYNTH Partner)</span></div>
+            <div><b>Voicer</b><span>Aika</span></div>
             <div><b>Genre</b><span>J-Pop / Ballad</span></div>
             <div><b>Engine</b><span>UTAU VCV</span></div>
             <div><b>Language</b><span>Japanese, Thai</span></div>
@@ -965,15 +875,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 16. Diwachi -->
       <article class="vcard" data-tags="th,en,ai,official-release,official-delta,male" data-profile="singers/diwachi.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Diwachi">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Diwachi.png" alt="Diwachi" loading="lazy" onerror="this.src='assets/images/voicebanks/Diwachi.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">16</span>
         </div>
         <div class="vcard-body">
@@ -987,7 +892,7 @@
           <div class="vcard-stats">
             <div><b>Age</b><span>20</span></div>
             <div><b>Gender</b><span class="gender-male">Male</span></div>
-            <div><b>Voicer</b><span>Wachi CH (Wachi TH)</span></div>
+            <div><b>Voicer</b><span>Wachi CH</span></div>
             <div><b>Genre</b><span>R&B / Soul</span></div>
             <div><b>Engine</b><span>UTAU / DiffSinger</span></div>
             <div><b>Language</b><span>Thai, English</span></div>
@@ -1001,22 +906,17 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 17. Dokya -->
       <article class="vcard" data-tags="th,official-release,official-delta,male" data-profile="singers/dokya.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Dokya">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Dokya.png" alt="Dokya" loading="lazy" onerror="this.src='assets/images/voicebanks/Dokya.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">17</span>
         </div>
         <div class="vcard-body">
           <div class="vcard-header-row">
             <div>
-              <h3>Dokya (Kh-Dokya)</h3>
-              <div class="role">ดอกหญ้า (ขดอกหญ้า)</div>
+              <h3>Dokya</h3>
+              <div class="role">ดอกหญ้า</div>
             </div>
           </div>
           <p class="vcard-bio">เสียงหวานใสเป็นธรรมชาติ ดุจสายลมพัดผ่านทุ่งหญ้า เหมาะกับเพลงโฟล์ก</p>
@@ -1037,15 +937,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 18. Fangyu -->
       <article class="vcard" data-tags="th,cn,ai,official-release,collab,male" data-profile="singers/fangyu.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Fangyu">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/FangYu.png" alt="Fangyu" loading="lazy" onerror="this.src='assets/images/voicebanks/FangYu.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-collab">👑 Major Collab</span>
-          </div>
+          <div class="vcard-top-badges"><span class="affil-badge affil-collab">👑 Major Collab</span></div>
           <span class="num">18</span>
         </div>
         <div class="vcard-body">
@@ -1057,9 +952,9 @@
           </div>
           <p class="vcard-bio">น้ำเสียงสไตล์กั๋วเฟิงอันสง่างามและทันสมัย รองรับภาษาจีนและไทยอย่างยอดเยี่ยม</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>65</span></div>
+            <div><b>Age</b><span>19</span></div>
             <div><b>Gender</b><span class="gender-male">Male</span></div>
-            <div><b>Voicer</b><span>Mr. Busthor (Busthor1512)</span></div>
+            <div><b>Voicer</b><span>Mr. Busthor</span></div>
             <div><b>Genre</b><span>C-Pop / Guofeng</span></div>
             <div><b>Engine</b><span>UTAU / DiffSinger</span></div>
             <div><b>Language</b><span>Chinese, Thai</span></div>
@@ -1073,15 +968,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 19. Felix -->
       <article class="vcard" data-tags="th,en,ai,official-release,official-delta,male" data-profile="singers/felix.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Felix">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Felix.png" alt="Felix" loading="lazy" onerror="this.src='assets/images/voicebanks/Felix.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">19</span>
         </div>
         <div class="vcard-body">
@@ -1109,15 +999,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 20. Fellowwhite -->
       <article class="vcard" data-tags="th,en,official-release,official-delta,male" data-profile="singers/fellowwhite.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Fellowwhite">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/FellowWhite.png" alt="Fellowwhite" loading="lazy" onerror="this.src='assets/images/voicebanks/FellowWhite.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">20</span>
         </div>
         <div class="vcard-body">
@@ -1145,29 +1030,24 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 21. Fuwari Bento -->
       <article class="vcard" data-tags="jp,th,official-release,partner,male" data-profile="singers/fuwari_bento.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Fuwari Bento">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Fuwari Bento.png" alt="Fuwari Bento" loading="lazy" onerror="this.src='assets/images/voicebanks/Fuwari Bento.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-partner">🤝 OpenUtau Partner</span>
-          </div>
+          <div class="vcard-top-badges"><span class="affil-badge affil-partner">🤝 OpenUtau Partner</span></div>
           <span class="num">21</span>
         </div>
         <div class="vcard-body">
           <div class="vcard-header-row">
             <div>
               <h3>Fuwari Bento</h3>
-              <div class="role">ฟูวาริ เบนโตะ</div>
+              <div class="role">ฟุวาริ เบนโตะ</div>
             </div>
           </div>
           <p class="vcard-bio">เสียงร้องสดใส เปล่งประกาย เหมาะสำหรับเพลงแนวน่ารักและเกมมิ่งชิปจูน</p>
           <div class="vcard-stats">
             <div><b>Age</b><span>15</span></div>
             <div><b>Gender</b><span class="gender-male">Male</span></div>
-            <div><b>Voicer</b><span>Fuwari Bento (Fuwari Bento CH)</span></div>
+            <div><b>Voicer</b><span>Fuwari Bento</span></div>
             <div><b>Genre</b><span>Kawaii Pop / Chiptune</span></div>
             <div><b>Engine</b><span>UTAU CVVC</span></div>
             <div><b>Language</b><span>Japanese, Thai</span></div>
@@ -1181,15 +1061,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 22. Haruhiko -->
       <article class="vcard" data-tags="jp,th,ai,official-release,official-delta,male" data-profile="singers/haruhiko.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Haruhiko">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Haruhiko.png" alt="Haruhiko" loading="lazy" onerror="this.src='assets/images/voicebanks/Haruhiko.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">22</span>
         </div>
         <div class="vcard-body">
@@ -1217,15 +1092,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 23. Ibara Kouya -->
       <article class="vcard" data-tags="jp,en,ai,official-release,official-delta,male" data-profile="singers/ibara_kouya.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Ibara Kouya">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Ibara Kouya.png" alt="Ibara Kouya" loading="lazy" onerror="this.src='assets/images/voicebanks/Ibara Kouya.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">23</span>
         </div>
         <div class="vcard-body">
@@ -1253,15 +1123,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 24. Jonu -->
-      <article class="vcard" data-tags="th,en,official-release,partner,male" data-profile="singers/jonu.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Jonu">
+      <article class="vcard" data-tags="th,en,official-release,official-delta,male" data-profile="singers/jonu.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Jonu">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Jonu.png" alt="Jonu" loading="lazy" onerror="this.src='assets/images/voicebanks/Jonu.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-partner">🤝 OpenUtau Partner</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">24</span>
         </div>
         <div class="vcard-body">
@@ -1289,15 +1154,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 25. Kangfu -->
       <article class="vcard" data-tags="th,cn,ai,official-release,official-delta,male" data-profile="singers/kangfu.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Kangfu">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/KangFu.png" alt="Kangfu" loading="lazy" onerror="this.src='assets/images/voicebanks/KangFu.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">25</span>
         </div>
         <div class="vcard-body">
@@ -1311,7 +1171,7 @@
           <div class="vcard-stats">
             <div><b>Age</b><span>20</span></div>
             <div><b>Gender</b><span class="gender-male">Male</span></div>
-            <div><b>Voicer</b><span>Khao Sithitiphong (KhaoSitthiphon)</span></div>
+            <div><b>Voicer</b><span>Khao Sithitiphong</span></div>
             <div><b>Genre</b><span>Martial Arts Rock / Chinese Trap</span></div>
             <div><b>Engine</b><span>UTAU / DiffSinger</span></div>
             <div><b>Language</b><span>Chinese, Thai</span></div>
@@ -1325,15 +1185,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 26. Koizumi Satoru -->
       <article class="vcard" data-tags="jp,th,official-release,official-delta,male" data-profile="singers/koizumi_satoru.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Koizumi Satoru">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Koizumi Satoru.png" alt="Koizumi Satoru" loading="lazy" onerror="this.src='assets/images/voicebanks/Koizumi Satoru.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">26</span>
         </div>
         <div class="vcard-body">
@@ -1345,7 +1200,7 @@
           </div>
           <p class="vcard-bio">น้ำเสียงสไตล์แจ๊ส นุ่มนวล ชวนหลงใหลในทุกท่วงทำนอง</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>16</span></div>
+            <div><b>Age</b><span>23</span></div>
             <div><b>Gender</b><span class="gender-male">Male</span></div>
             <div><b>Voicer</b><span>KoizumiToru</span></div>
             <div><b>Genre</b><span>Jazz / Bossa Nova</span></div>
@@ -1361,15 +1216,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 27. Mairu Maishi -->
       <article class="vcard" data-tags="jp,th,ai,official-release,partner,female" data-profile="singers/mairu_maishi.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Mairu Maishi">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Mairu Maishi.png" alt="Mairu Maishi" loading="lazy" onerror="this.src='assets/images/voicebanks/Mairu Maishi.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-partner">🤝 OpenUtau Partner</span>
-          </div>
+          <div class="vcard-top-badges"><span class="affil-badge affil-partner">🤝 OpenUtau Partner</span></div>
           <span class="num">27</span>
         </div>
         <div class="vcard-body">
@@ -1383,7 +1233,7 @@
           <div class="vcard-stats">
             <div><b>Age</b><span>17</span></div>
             <div><b>Gender</b><span class="gender-female">Female</span></div>
-            <div><b>Voicer</b><span>Paperminty (Fall Phacharaporn)</span></div>
+            <div><b>Voicer</b><span>Paperminty</span></div>
             <div><b>Genre</b><span>J-Pop / Idol Pop</span></div>
             <div><b>Engine</b><span>UTAU / DiffSinger</span></div>
             <div><b>Language</b><span>Japanese, Thai</span></div>
@@ -1397,15 +1247,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 28. Mayuree -->
       <article class="vcard" data-tags="th,official-release,official-delta,female" data-profile="singers/mayuree.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Mayuree">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Mayuree.png" alt="Mayuree" loading="lazy" onerror="this.src='assets/images/voicebanks/Mayuree.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">28</span>
         </div>
         <div class="vcard-body">
@@ -1419,7 +1264,7 @@
           <div class="vcard-stats">
             <div><b>Age</b><span>25</span></div>
             <div><b>Gender</b><span class="gender-female">Female</span></div>
-            <div><b>Voicer</b><span>Mrs. Radsamee Wongyai (Mimee CH)</span></div>
+            <div><b>Voicer</b><span>Mrs. Radsamee Wongyai</span></div>
             <div><b>Genre</b><span>Thai Classic / Luk Krung</span></div>
             <div><b>Engine</b><span>UTAU VCV</span></div>
             <div><b>Language</b><span>Thai</span></div>
@@ -1433,15 +1278,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 29. Miro -->
       <article class="vcard" data-tags="th,en,official-release,official-delta,female" data-profile="singers/miro.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Miro">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Miro.png" alt="Miro" loading="lazy" onerror="this.src='assets/images/voicebanks/Miro.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="badge-staff">🛡️ The DELTA SYNTH's Staff</span></div>
           <span class="num">29</span>
         </div>
         <div class="vcard-body">
@@ -1455,7 +1295,7 @@
           <div class="vcard-stats">
             <div><b>Age</b><span>18</span></div>
             <div><b>Gender</b><span class="gender-female">Female</span></div>
-            <div><b>Voicer</b><span>Neifu (@neifu.piyachat) / Nashiamm</span></div>
+            <div><b>Voicer</b><span>Neifu (@neifu.piyachat)</span></div>
             <div><b>Genre</b><span>Bedroom Pop / Indie</span></div>
             <div><b>Engine</b><span>UTAU CVVC</span></div>
             <div><b>Language</b><span>English, Thai</span></div>
@@ -1469,15 +1309,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 30. Mojine Sora -->
       <article class="vcard" data-tags="jp,th,ai,official-release,official-delta,male" data-profile="singers/mojine_sora.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Mojine Sora">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Mojine Sora.png" alt="Mojine Sora" loading="lazy" onerror="this.src='assets/images/voicebanks/Mojine Sora.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">30</span>
         </div>
         <div class="vcard-body">
@@ -1489,7 +1324,7 @@
           </div>
           <p class="vcard-bio">เสียงร้องทะยานสู่ท้องฟ้า ทรงพลังและชัดเจนทุกตัวโน้ต</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>16</span></div>
+            <div><b>Age</b><span>19</span></div>
             <div><b>Gender</b><span class="gender-male">Male</span></div>
             <div><b>Voicer</b><span>【 Moji 】</span></div>
             <div><b>Genre</b><span>Anisong / Power Metal</span></div>
@@ -1505,15 +1340,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 31. Namphueng -->
       <article class="vcard" data-tags="th,ai,official-release,official-delta,female" data-profile="singers/namphueng.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Namphueng">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Namphueng.png" alt="Namphueng" loading="lazy" onerror="this.src='assets/images/voicebanks/Namphueng.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">31</span>
         </div>
         <div class="vcard-body">
@@ -1525,9 +1355,9 @@
           </div>
           <p class="vcard-bio">เสียงหวานละมุนดุจน้ำผึ้งเดือนห้า ชวนฟังและเข้าถึงใจผู้ฟังได้ง่าย</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>23</span></div>
+            <div><b>Age</b><span>20</span></div>
             <div><b>Gender</b><span class="gender-female">Female</span></div>
-            <div><b>Voicer</b><span>Fall Phacharaporn (FayChatch adaporn)</span></div>
+            <div><b>Voicer</b><span>Fall Phacharaporn</span></div>
             <div><b>Genre</b><span>Acoustic / Thai Pop</span></div>
             <div><b>Engine</b><span>UTAU VCCV / DiffSinger</span></div>
             <div><b>Language</b><span>Thai</span></div>
@@ -1541,15 +1371,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 32. Narisa -->
       <article class="vcard" data-tags="th,en,ai,official-release,official-delta,female" data-profile="singers/narisa.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Narisa">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Narisa.png" alt="Narisa" loading="lazy" onerror="this.src='assets/images/voicebanks/Narisa.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">32</span>
         </div>
         <div class="vcard-body">
@@ -1559,14 +1384,14 @@
               <div class="role">นริศา</div>
             </div>
           </div>
-          <p class="vcard-bio">น้ำเสียงสากล ทรงพลัง รองรับทั้งแนวโซลและป๊อปร่วมสมัย (Adult / Soft / Power)</p>
+          <p class="vcard-bio">น้ำเสียงสากล ทรงพลัง รองรับทั้งแนวโซลและป๊อปร่วมสมัย</p>
           <div class="vcard-stats">
             <div><b>Age</b><span>23</span></div>
             <div><b>Gender</b><span class="gender-female">Female</span></div>
             <div><b>Voicer</b><span>Mimee CH</span></div>
             <div><b>Genre</b><span>Pop / Soul</span></div>
             <div><b>Engine</b><span>UTAU / DiffSinger</span></div>
-            <div><b>Language</b><span>Thai, English, Japanese</span></div>
+            <div><b>Language</b><span>Thai, English</span></div>
           </div>
           <div class="vcard-tags-row" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:8px;">
             <div class="vcard-tags"><span class="tag-pill th">TH</span><span class="tag-pill en">EN</span><span class="tag-pill ai">AI</span></div>
@@ -1577,15 +1402,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 33. Okaminari Tanda -->
       <article class="vcard" data-tags="jp,th,official-release,official-delta,male" data-profile="singers/okaminari_tanda.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Okaminari Tanda">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Okaminari Tanda.png" alt="Okaminari Tanda" loading="lazy" onerror="this.src='assets/images/voicebanks/Okaminari Tanda.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">33</span>
         </div>
         <div class="vcard-body">
@@ -1597,7 +1417,7 @@
           </div>
           <p class="vcard-bio">เสียงคำรามดั่งสายฟ้าฟาด หนักแน่นและมีพลังขับสูง</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>18</span></div>
+            <div><b>Age</b><span>25</span></div>
             <div><b>Gender</b><span class="gender-male">Male</span></div>
             <div><b>Voicer</b><span>Tonatsuki</span></div>
             <div><b>Genre</b><span>Heavy Metal / Hardcore</span></div>
@@ -1613,15 +1433,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 34. Onika -->
       <article class="vcard" data-tags="th,en,ai,private,partner,female" data-profile="singers/onika.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Onika">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Onika.png" alt="Onika" loading="lazy" onerror="this.src='assets/images/voicebanks/Onika.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-private">🔒 ไพรเวท</span>
-            <span class="affil-badge affil-partner">🤝 OpenUtau Partner</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-private">🔒 Private · Partner</span></div>
           <span class="num">34</span>
         </div>
         <div class="vcard-body">
@@ -1635,7 +1450,7 @@
           <div class="vcard-stats">
             <div><b>Age</b><span>21</span></div>
             <div><b>Gender</b><span class="gender-female">Female</span></div>
-            <div><b>Voicer</b><span>Namumi (Ferina Synth & Namumi Synth CH)</span></div>
+            <div><b>Voicer</b><span>Namumi</span></div>
             <div><b>Genre</b><span>Trap / Phonk</span></div>
             <div><b>Engine</b><span>UTAU / DiffSinger</span></div>
             <div><b>Language</b><span>English, Thai</span></div>
@@ -1649,15 +1464,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 35. Quint -->
       <article class="vcard" data-tags="th,en,ai,official-release,partner,female" data-profile="singers/quint.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Quint">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Quint.png" alt="Quint" loading="lazy" onerror="this.src='assets/images/voicebanks/Quint.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-partner">🤝 OpenUtau Partner</span>
-          </div>
+          <div class="vcard-top-badges"><span class="affil-badge affil-partner">🤝 OpenUtau Partner</span></div>
           <span class="num">35</span>
         </div>
         <div class="vcard-body">
@@ -1669,7 +1479,7 @@
           </div>
           <p class="vcard-bio">น้ำเสียงสไตล์เรโทรเวฟ ผสมความล้ำสมัยในแบบ DELTA SYNTH</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>20</span></div>
+            <div><b>Age</b><span>22</span></div>
             <div><b>Gender</b><span class="gender-female">Female</span></div>
             <div><b>Voicer</b><span>Mrs. KyoYa☆彡</span></div>
             <div><b>Genre</b><span>Synthwave / Retrowave</span></div>
@@ -1685,22 +1495,17 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 36. Relven -->
       <article class="vcard" data-tags="th,en,ai,official-release,official-delta,male" data-profile="singers/relven.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Relven">
         <div class="vcard-media">
-          <img src="assets/images/voicebanks/full/RelVeN.png" alt="ReIVeN" loading="lazy" onerror="this.src='assets/images/voicebanks/RelVeN.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <img src="assets/images/voicebanks/full/RelVeN.png" alt="Relven" loading="lazy" onerror="this.src='assets/images/voicebanks/RelVeN.png'">
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">36</span>
         </div>
         <div class="vcard-body">
           <div class="vcard-header-row">
             <div>
               <h3>Relven</h3>
-              <div class="role">เรย์เวน (เรลเวน)</div>
+              <div class="role">เรลเวน</div>
             </div>
           </div>
           <p class="vcard-bio">เสียงร้องหม่นลึก แต่แฝงด้วยความหวังอันสว่างไสว</p>
@@ -1721,15 +1526,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 37. Root -->
-      <article class="vcard" data-tags="th,en,official-release,partner,official-delta,female" data-profile="singers/root.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Root">
+      <article class="vcard" data-tags="th,en,official-release,official-delta,female" data-profile="singers/root.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Root">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Root.png" alt="Root" loading="lazy" onerror="this.src='assets/images/voicebanks/Root.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-partner">🤝 The Drawer Kingdom</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">37</span>
         </div>
         <div class="vcard-body">
@@ -1757,29 +1557,24 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 38. Sakultala -->
       <article class="vcard" data-tags="th,official-release,official-delta,female" data-profile="singers/sakultala.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Sakultala">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Sakultala.png" alt="Sakultala" loading="lazy" onerror="this.src='assets/images/voicebanks/Sakultala.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">38</span>
         </div>
         <div class="vcard-body">
           <div class="vcard-header-row">
             <div>
               <h3>Sakultala</h3>
-              <div class="role">ศกุลตลา (สกุลทลา)</div>
+              <div class="role">สกุลทลา</div>
             </div>
           </div>
           <p class="vcard-bio">เสียงขับเสภาและร้องไทยประยุกต์อันทรงเสน่ห์และเปี่ยมมนต์ขลัง</p>
           <div class="vcard-stats">
             <div><b>Age</b><span>22</span></div>
             <div><b>Gender</b><span class="gender-female">Female</span></div>
-            <div><b>Voicer</b><span>Mrs. Nookang (Fuonaka)</span></div>
+            <div><b>Voicer</b><span>Mrs. Nookang</span></div>
             <div><b>Genre</b><span>Thai Traditional / Epic</span></div>
             <div><b>Engine</b><span>UTAU VCV</span></div>
             <div><b>Language</b><span>Thai</span></div>
@@ -1793,52 +1588,11 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 39. Mrs. CodeZero -->
-      <article class="vcard" data-tags="th,en,ai,private,collab,female" data-profile="singers/codezero.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Mrs. CodeZero">
-        <div class="vcard-media">
-          <img src="assets/images/voicebanks/full/Savanna.png" alt="Mrs. CodeZero" loading="lazy" onerror="this.src='assets/images/voicebanks/Savanna.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-private">🔒 ไพรเวท</span>
-            <span class="affil-badge affil-collab">👑 The Drawer Kingdom</span>
-          </div>
-          <span class="num">39</span>
-        </div>
-        <div class="vcard-body">
-          <div class="vcard-header-row">
-            <div>
-              <h3>Mrs. CodeZero</h3>
-              <div class="role">โค้ดซีโร่</div>
-            </div>
-          </div>
-          <p class="vcard-bio">เสียงร้องเปี่ยมเสน่ห์และความอบอุ่นแนวทรอปิคอลและแอฟโฟรบีท ร่วมสร้างสรรค์โดย Mr. Savanna และ DELTA SYNTH</p>
-          <div class="vcard-stats">
-            <div><b>Age</b><span>65</span></div>
-            <div><b>Gender</b><span class="gender-female">Female</span></div>
-            <div><b>Voicer</b><span>Mr. Savanna</span></div>
-            <div><b>Genre</b><span>Afrobeat / Tropical House</span></div>
-            <div><b>Engine</b><span>UTAU / DiffSinger</span></div>
-            <div><b>Language</b><span>English, French, Thai</span></div>
-          </div>
-          <div class="vcard-tags-row" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:8px;">
-            <div class="vcard-tags"><span class="tag-pill th">TH</span><span class="tag-pill en">EN</span><span class="tag-pill ai">AI</span></div>
-            <div class="vcard-links">
-              <a class="link-chip" href="singers/codezero.html" onclick="event.stopPropagation();">Profile →</a>
-            </div>
-          </div>
-        </div>
-        <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
-      </article>
-
-      <!-- 40. Saphire Blue -->
-      <article class="vcard" data-tags="th,en,ai,upcoming,official-delta,collab,male" data-profile="singers/saphire_blue.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Saphire Blue">
+      <article class="vcard" data-tags="th,en,ai,upcoming,official-delta,male" data-profile="singers/saphire_blue.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Saphire Blue">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Saphire Blue.png" alt="Saphire Blue" loading="lazy" onerror="this.src='assets/images/voicebanks/Saphire Blue.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-upcoming">⏳ รอเปิดตัว</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
-          <span class="num">40</span>
+          <div class="vcard-top-badges"><span class="status status-upcoming">⏳ Upcoming</span></div>
+          <span class="num">39</span>
         </div>
         <div class="vcard-body">
           <div class="vcard-header-row">
@@ -1865,15 +1619,41 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 41. Shiroino Mochi -->
+      <article class="vcard" data-tags="th,en,ai,official-release,official-delta,male" data-profile="singers/savanna.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Savanna">
+        <div class="vcard-media">
+          <img src="assets/images/voicebanks/full/Savanna.png" alt="Savanna" loading="lazy" onerror="this.src='assets/images/voicebanks/Savanna.png'">
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
+          <span class="num">40</span>
+        </div>
+        <div class="vcard-body">
+          <div class="vcard-header-row">
+            <div>
+              <h3>Savanna</h3>
+              <div class="role">ซาวันนา</div>
+            </div>
+          </div>
+          <p class="vcard-bio">เสียงร้องเปี่ยมเสน่ห์และความอบอุ่นแนวทรอปิคอลและแอฟโฟรบีท</p>
+          <div class="vcard-stats">
+            <div><b>Age</b><span>21</span></div>
+            <div><b>Gender</b><span class="gender-male">Male</span></div>
+            <div><b>Voicer</b><span>DELTA SYNTH</span></div>
+            <div><b>Genre</b><span>Afrobeat / Tropical House</span></div>
+            <div><b>Engine</b><span>UTAU / DiffSinger</span></div>
+            <div><b>Language</b><span>English, French, Thai</span></div>
+          </div>
+          <div class="vcard-tags-row" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:8px;">
+            <div class="vcard-tags"><span class="tag-pill th">TH</span><span class="tag-pill en">EN</span><span class="tag-pill ai">AI</span></div>
+            <div class="vcard-links">
+              <a class="link-chip" href="singers/savanna.html" onclick="event.stopPropagation();">Profile →</a>
+            </div>
+          </div>
+        </div>
+        <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
+      </article>
       <article class="vcard" data-tags="jp,th,official-release,official-delta,lgbtq" data-profile="singers/shiroino_mochi.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Shiroino Mochi">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Shiroino Mochi.png" alt="Shiroino Mochi" loading="lazy" onerror="this.src='assets/images/voicebanks/Shiroino Mochi.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">41</span>
         </div>
         <div class="vcard-body">
@@ -1901,15 +1681,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 42. Sriphan -->
       <article class="vcard" data-tags="th,official-release,official-delta,female" data-profile="singers/sriphan.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Sriphan">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/SRIPHAN.png" alt="Sriphan" loading="lazy" onerror="this.src='assets/images/voicebanks/SRIPHAN.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">42</span>
         </div>
         <div class="vcard-body">
@@ -1923,7 +1698,7 @@
           <div class="vcard-stats">
             <div><b>Age</b><span>26</span></div>
             <div><b>Gender</b><span class="gender-female">Female</span></div>
-            <div><b>Voicer</b><span>Mrs. Choi Wongyai (Miss Choi)</span></div>
+            <div><b>Voicer</b><span>Mrs. Choi Wongyai</span></div>
             <div><b>Genre</b><span>Thai Folk / Ballad</span></div>
             <div><b>Engine</b><span>UTAU VCV</span></div>
             <div><b>Language</b><span>Thai</span></div>
@@ -1937,15 +1712,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 43. Tagpy -->
       <article class="vcard" data-tags="th,en,ai,upcoming,partner,male" data-profile="singers/tagpy.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Tagpy">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Tagpy.png" alt="Tagpy" loading="lazy" onerror="this.src='assets/images/voicebanks/Tagpy.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-upcoming">⏳ รอเปิดตัว</span>
-            <span class="affil-badge affil-partner">🤝 The Drawer Kingdom</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-upcoming">⏳ Upcoming · Partner</span></div>
           <span class="num">43</span>
         </div>
         <div class="vcard-body">
@@ -1973,15 +1743,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 44. Tenshi Saburo -->
       <article class="vcard" data-tags="jp,th,official-release,partner,male" data-profile="singers/tenshi_saburo.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Tenshi Saburo">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Tenshi Saburo.png" alt="Tenshi Saburo" loading="lazy" onerror="this.src='assets/images/voicebanks/Tenshi Saburo.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-partner">🤝 OpenUtau Partner</span>
-          </div>
+          <div class="vcard-top-badges"><span class="affil-badge affil-partner">🤝 OpenUtau Partner</span></div>
           <span class="num">44</span>
         </div>
         <div class="vcard-body">
@@ -1993,7 +1758,7 @@
           </div>
           <p class="vcard-bio">เสียงร้องสไตล์วิชวลเคย์อันทรงเสน่ห์และเต็มไปด้วยพลังอารมณ์ดาร์ก</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>16</span></div>
+            <div><b>Age</b><span>23</span></div>
             <div><b>Gender</b><span class="gender-male">Male</span></div>
             <div><b>Voicer</b><span>Neifu (@neifu.piyachat)</span></div>
             <div><b>Genre</b><span>Visual Kei / Gothic Rock</span></div>
@@ -2009,15 +1774,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 45. Tom -->
       <article class="vcard" data-tags="th,en,official-release,official-delta,male" data-profile="singers/tom.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Tom">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Tom.png" alt="Tom" loading="lazy" onerror="this.src='assets/images/voicebanks/Tom.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">45</span>
         </div>
         <div class="vcard-body">
@@ -2045,15 +1805,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 46. Uchu Sutori -->
       <article class="vcard" data-tags="jp,th,en,ai,official-release,partner,male" data-profile="singers/uchu_sutori.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Uchu Sutori">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Uchu Sutori.png" alt="Uchu Sutori" loading="lazy" onerror="this.src='assets/images/voicebanks/Uchu Sutori.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-partner">🤝 OpenUtau Partner</span>
-          </div>
+          <div class="vcard-top-badges"><span class="affil-badge affil-partner">🤝 OpenUtau Partner</span></div>
           <span class="num">46</span>
         </div>
         <div class="vcard-body">
@@ -2081,15 +1836,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 47. Utashi Nara -->
       <article class="vcard" data-tags="jp,th,ai,private,official-delta,female" data-profile="singers/utashi_nara.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Utashi Nara">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Utashi Nara.png" alt="Utashi Nara" loading="lazy" onerror="this.src='assets/images/voicebanks/Utashi Nara.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-private">🔒 ไพรเวท</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-private">🔒 Private · DELTA</span></div>
           <span class="num">47</span>
         </div>
         <div class="vcard-body">
@@ -2117,15 +1867,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 48. Yamada Kimada -->
       <article class="vcard" data-tags="jp,th,upcoming,official-delta,male" data-profile="singers/yamada_kimada.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Yamada Kimada">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Yamada Kimada.png" alt="Yamada Kimada" loading="lazy" onerror="this.src='assets/images/voicebanks/Yamada Kimada.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-upcoming">⏳ รอเปิดตัว</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-upcoming">⏳ Upcoming</span></div>
           <span class="num">48</span>
         </div>
         <div class="vcard-body">
@@ -2153,15 +1898,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 49. Yamada Satoru -->
       <article class="vcard" data-tags="jp,th,en,ai,upcoming,official-delta,male" data-profile="singers/yamada_satoru.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Yamada Satoru">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Yamada Satoru.png" alt="Yamada Satoru" loading="lazy" onerror="this.src='assets/images/voicebanks/Yamada Satoru.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-upcoming">⏳ รอเปิดตัว</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-upcoming">⏳ Upcoming</span></div>
           <span class="num">49</span>
         </div>
         <div class="vcard-body">
@@ -2189,15 +1929,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 50. Yamada Takeshi -->
       <article class="vcard" data-tags="jp,th,official-release,official-delta,male" data-profile="singers/yamada_takeshi.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Yamada Takeshi">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Yamada Takeshi.png" alt="Yamada Takeshi" loading="lazy" onerror="this.src='assets/images/voicebanks/Yamada Takeshi.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">50</span>
         </div>
         <div class="vcard-body">
@@ -2211,7 +1946,7 @@
           <div class="vcard-stats">
             <div><b>Age</b><span>24</span></div>
             <div><b>Gender</b><span class="gender-male">Male</span></div>
-            <div><b>Voicer</b><span>Seriku (Boonsri Wongyai)</span></div>
+            <div><b>Voicer</b><span>Seriku</span></div>
             <div><b>Genre</b><span>Enka / Traditional Rock</span></div>
             <div><b>Engine</b><span>UTAU VCV</span></div>
             <div><b>Language</b><span>Japanese, Thai</span></div>
@@ -2225,15 +1960,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 51. Yokuatsu Takuto -->
       <article class="vcard" data-tags="jp,th,ai,official-release,official-delta,male" data-profile="singers/yokuatsu_takuto.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Yokuatsu Takuto">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Yokuatsu Takuto.png" alt="Yokuatsu Takuto" loading="lazy" onerror="this.src='assets/images/voicebanks/Yokuatsu Takuto.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">51</span>
         </div>
         <div class="vcard-body">
@@ -2245,7 +1975,7 @@
           </div>
           <p class="vcard-bio">เสียงร้องอารมณ์ลึกซึ้ง เหมาะกับเพลงอารมณ์เหงาและดาร์กป๊อป</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>20</span></div>
+            <div><b>Age</b><span>19</span></div>
             <div><b>Gender</b><span class="gender-male">Male</span></div>
             <div><b>Voicer</b><span>Takter</span></div>
             <div><b>Genre</b><span>Alternative Pop / Emo Rock</span></div>
@@ -2261,15 +1991,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 52. Yuuya Sato -->
       <article class="vcard" data-tags="jp,th,en,ai,official-release,official-delta,male" data-profile="singers/yuuya_sato.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Yuuya Sato">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Yuuya Sato.png" alt="Yuuya Sato" loading="lazy" onerror="this.src='assets/images/voicebanks/Yuuya Sato.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">52</span>
         </div>
         <div class="vcard-body">
@@ -2297,15 +2022,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 53. Helen -->
       <article class="vcard" data-tags="jp,en,official-release,official-delta,female" data-profile="singers/helen.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Helen">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Helen.png" alt="Helen" loading="lazy" onerror="this.src='assets/images/voicebanks/Helen.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-active">✓ เป็นทางการ</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-active">Δ Official DELTA</span></div>
           <span class="num">53</span>
         </div>
         <div class="vcard-body">
@@ -2317,9 +2037,9 @@
           </div>
           <p class="vcard-bio">นักร้องเสมือนรุ่นฉลองครบรอบ 7 ปีของค่าย DELTA SYNTH เสียงร้องหวานละมุน นุ่มนวล ชัดเจน</p>
           <div class="vcard-stats">
-            <div><b>Age</b><span>400</span></div>
+            <div><b>Age</b><span>18</span></div>
             <div><b>Gender</b><span class="gender-female">Female</span></div>
-            <div><b>Voicer</b><span>Not Released name</span></div>
+            <div><b>Voicer</b><span>DELTA SYNTH</span></div>
             <div><b>Genre</b><span>Pop / Ballad</span></div>
             <div><b>Engine</b><span>UTAU VCV / Arpasing</span></div>
             <div><b>Language</b><span>English, Japanese</span></div>
@@ -2333,22 +2053,17 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 54. Andromeda -->
       <article class="vcard" data-tags="th,en,ai,upcoming,partner,lgbtq" data-profile="singers/andromeda.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ Andromeda">
         <div class="vcard-media">
           <img src="assets/images/voicebanks/full/Andromeda.png" alt="Andromeda" loading="lazy" onerror="this.src='assets/images/voicebanks/Andromeda.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-upcoming">⏳ รอเปิดตัว</span>
-            <span class="affil-badge affil-partner">🤝 OpenUtau Partner</span>
-          </div>
+          <div class="vcard-top-badges"><span class="status status-upcoming">⏳ Upcoming · Partner</span></div>
           <span class="num">54</span>
         </div>
         <div class="vcard-body">
           <div class="vcard-header-row">
             <div>
               <h3>Andromeda</h3>
-              <div class="role">อันโดรเมดา (แอนโดรเมดา)</div>
+              <div class="role">แอนโดรเมดา</div>
             </div>
           </div>
           <p class="vcard-bio">นักร้องเสมือนตัวใหม่จากโปรเจกต์ TYU โทนเสียงล้ำสมัย ดุจดั่งประกายดาวในห้วงกาแล็กซีแอนโดรเมดา (สถานะ: เตรียมเปิดตัวเร็ว ๆ นี้)</p>
@@ -2369,15 +2084,10 @@
         </div>
         <div class="vcard-hover-hint">คลิกดูโปรไฟล์ ↗</div>
       </article>
-
-      <!-- 55. New Day -->
       <article class="vcard" data-tags="th,en,ai,upcoming,official-delta,male" data-profile="singers/new_day.html" tabindex="0" role="link" aria-label="ดูโปรไฟล์ New Day">
         <div class="vcard-media">
-          <img src="assets/images/voicebanks/full/New Day.png" alt="New Day" loading="lazy" onerror="this.src='assets/images/voicebanks/New Day.png'">
-          <div class="vcard-top-badges">
-            <span class="status status-upcoming">⏳ รอเปิดตัว</span>
-            <span class="affil-badge affil-official">Δ Official DELTA</span>
-          </div>
+          <img src="assets/images/voicebanks/full/New_Day.png" alt="New Day" loading="lazy" onerror="this.src='assets/images/voicebanks/New_Day.png'">
+          <div class="vcard-top-badges"><span class="status status-upcoming">⏳ Upcoming</span></div>
           <span class="num">55</span>
         </div>
         <div class="vcard-body">
@@ -2428,13 +2138,14 @@
         <a href="collab.html">Collaboration</a>
         <a href="events.html">Events</a>
       </div>
-      <div class="footer-links">
-        <h4>Contact</h4>
-        <a href="mailto:delta.vocaloid09378@gmail.com">Gmail (Public)</a>
-        
-        <a href="#">YouTube — DELTA SYNTH Official</a>
-        <a href="#">TikTok — DELTA SYNTH</a>
-        <a href="#">X — DELTA SYNTH</a>
+            <div class="footer-links">
+        <h4>Contact & Channels</h4>
+        <a href="mailto:delta.vocaloid09378@gmail.com">Gmail: delta.vocaloid09378@gmail.com</a>
+        <a href="https://www.youtube.com/@deltaSYNTH0320" target="_blank" rel="noopener noreferrer">YouTube — @deltaSYNTH0320</a>
+        <a href="https://www.tiktok.com/@deltavocaloid" target="_blank" rel="noopener noreferrer">TikTok — @deltavocaloid</a>
+        <a href="https://ko-fi.com/deltavocaloid" target="_blank" rel="noopener noreferrer">Ko-fi — deltavocaloid</a>
+        <a href="https://patiphatwongyai.wixsite.com/deltasynth" target="_blank" rel="noopener noreferrer">Original Site (Wix Archive)</a>
+        <a href="https://deltavocaloid09378.github.io/DELTA-SYNTH-WEB-V/index.html" target="_blank" rel="noopener noreferrer">GitHub Web Platform</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -2444,7 +2155,6 @@
   </div>
 </footer>
 <script src="script.js"></script>
-  <script src="js/starfield.js"></script>
   <script src="js/i18n.js"></script>
 
 <script>
@@ -2504,5 +2214,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
+<script src="js/space-bg.js"></script>
 </body>
 </html>
