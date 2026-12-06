@@ -27,21 +27,21 @@ const STARFIELD_MAX_METEORS = 10;
 const STARFIELD_MAX_FRAME_DT = 0.05;
 const STARFIELD_RESIZE_DEBOUNCE_MS = 120;
 
-/** Crisp astronomical starlight tints (grouped so fillStyle changes at most 4 times per frame). */
+/** Crisp anime night-sky starlight tints (grouped so fillStyle changes at most 4 times per frame). */
 const STARFIELD_STAR_COLORS = [
-  'rgb(240,245,255)',
-  'rgb(255,232,198)',
-  'rgb(185,214,255)',
-  'rgb(255,196,184)',
+  'rgb(255,255,255)',
+  'rgb(240,240,240)',
+  'rgb(255,190,180)',
+  'rgb(255,102,82)',
 ];
 
-/** Meteor tail tints (r,g,b) with selection weights. Brand flame/crimson appears as an accent. */
+/** Anime meteor tail tints (r,g,b) with selection weights — crisp white & crimson/red theme. */
 const STARFIELD_METEOR_PALETTE = [
-  { rgb: '255,255,255', weight: 36 },
-  { rgb: '255,238,205', weight: 24 },
-  { rgb: '175,212,255', weight: 20 },
-  { rgb: '255,156,118', weight: 12 },
-  { rgb: '255,68,34', weight: 8 },
+  { rgb: '255,255,255', weight: 42 },
+  { rgb: '240,240,240', weight: 22 },
+  { rgb: '255,68,34', weight: 20 },
+  { rgb: '204,34,0', weight: 10 },
+  { rgb: '255,156,140', weight: 6 },
 ];
 
 class Starfield {
