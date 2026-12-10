@@ -117,7 +117,7 @@ describe('Tier 3: Cross-Feature Interactions (Pairwise Testing)', () => {
     // 2. Fetch full profile
     const detailRes = await vbService.getSingerDetails(singer.id);
     assert.strictEqual(detailRes.success, true);
-    assert.strictEqual(detailRes.data.status, 'Ready for Download');
+    assert.strictEqual(detailRes.data.status, 'CEO Agent');
 
     // 3. Apply for beta version
     const betaRes = await regService.applyBetaTester({

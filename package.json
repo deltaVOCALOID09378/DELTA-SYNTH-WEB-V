@@ -1,5 +1,9 @@
 {
   "name": "delta-synth",
   "version": "3.5.0",
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run-all-tests.js",
+    "start": "node server.js"
+  }
 }
