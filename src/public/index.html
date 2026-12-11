@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a href="#main-content" class="skip-link">ข้ามไปยังเนื้อหาหลัก (Skip to main content)</a>
 <canvas id="space-bg"></canvas>
 <header class="site-header">
   <div class="nav">
@@ -16,15 +17,15 @@
       <span class="brand-mark">Δ</span>
       <span>DELTA SYNTH<small>VOCAL SYNTHESIS STUDIO</small></span>
     </a>
-    <nav class="nav-links">
-      <a href="index.html" class="active">Main</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html" class="active" aria-current="page">Main</a>
       <a href="about.html">About Us</a>
       <a href="voicebank.html">All Voicebank</a>
       <a href="files.html">USTX / MIDI / SVP / VSQX</a>
       <a href="collab.html">Collaboration</a>
       <a href="events.html">Events</a>
     </nav>
-    <button class="nav-toggle" aria-label="เปิดเมนู">
+    <button type="button" class="nav-toggle" aria-label="เปิดเมนู" aria-expanded="false">
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M1 4H17M1 9H17M1 14H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
   </div>
@@ -117,7 +118,7 @@
           <iframe src="https://www.youtube-nocookie.com/embed/puJPfrI4PRk" title="Rejected Diva Feat Helen +VB" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
         </div>
         <div class="mv-body">
-          <h4>Debut MV Showcase: Rejected Diva (Feat. Helen +VB)</h4>
+          <h3>Debut MV Showcase: Rejected Diva (Feat. Helen +VB)</h3>
           <p>ผลงานเพลงเปิดตัวคลังเสียง Helen อย่างเป็นทางการ เผยแพร่บนช่อง YouTube @deltaSYNTH0320</p>
         </div>
       </div>
@@ -126,7 +127,7 @@
           <iframe src="https://www.youtube-nocookie.com/embed/cnyxKezOQL8" title="UTuber - Ayanami Hikaru Thailand OpenUTAU Cover" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
         </div>
         <div class="mv-body">
-          <h4>Showcase: Killing Angel &amp; OpenUTAU Thai Covers</h4>
+          <h3>Showcase: Killing Angel &amp; OpenUTAU Thai Covers</h3>
           <p>การสาธิตพลังเสียงและระบบจูนภาษาไทยบน Thai OpenUtau &amp; DiffSinger AI โดยสตูดิโอ DELTA SYNTH</p>
         </div>
       </div>
@@ -189,28 +190,28 @@
       <div class="feed-item">
         <div class="date">ธ.ค. 2026</div>
         <div>
-          <h4>เปิดตัว Thai RVC WebUI &amp; DiffSinger Master Studio v1.03.00 + คู่มือ End-to-End</h4>
+          <h3>เปิดตัว Thai RVC WebUI &amp; DiffSinger Master Studio v1.03.00 + คู่มือ End-to-End</h3>
           <p>อัปเกรดระบบ Dual-Server (พอร์ต 9378 / 20320) บน Python 3.12.10, เพิ่ม Studio Vocal Clean, ระบบแจ้งเตือน Code-Context, Gemini 3.8 Live API Bridge และคู่มือใช้งานครบวงจร</p>
         </div>
       </div>
       <div class="feed-item">
         <div class="date">พ.ย. 2026</div>
         <div>
-          <h4>อัปเกรด Thai OpenUtau v3.9.5, AutoPitchwriter C# v1.8.0 และ Malee AI</h4>
+          <h3>อัปเกรด Thai OpenUtau v3.9.5, AutoPitchwriter C# v1.8.0 และ Malee AI</h3>
           <p>รีเอนจิเนียริงปลั๊กอิน AutoPitchwriter เป็น C# (6-Shape Contextual Mixing), เพิ่มหมวด All ในหน้าเลือกนักร้อง, ตั้งมาตรฐาน CodeRabbit และเริ่มพัฒนา Malee AI ร่วมกับ OpenRouter SDK</p>
         </div>
       </div>
       <div class="feed-item">
         <div class="date">พ.ย. 2026</div>
         <div>
-          <h4>อัปเดตหน้าเว็บ DELTA SYNTH, คลัง USTX/SVP และปลดล็อกคลังเสียง Helen</h4>
+          <h3>อัปเดตหน้าเว็บ DELTA SYNTH, คลัง USTX/SVP และปลดล็อกคลังเสียง Helen</h3>
           <p>ปรับปรุงหน้าเว็บหลักสู่โครงสร้าง Single Branch (`main`), คัดกรองไฟล์ USTX/SVP เฉพาะผลงานของสตูดิโอ, แก้ไขป้ายการ์ดไม่ให้ซ้อนทับ และปลดล็อกคลังเสียง Helen อย่างเป็นทางการ</p>
         </div>
       </div>
       <div class="feed-item">
         <div class="date">ต.ค. 2026</div>
         <div>
-          <h4>ซิงค์สารานุกรมตัวละคร 55 นักร้องจาก NotebookLM และมาตรฐาน Antigravity</h4>
+          <h3>ซิงค์สารานุกรมตัวละคร 55 นักร้องจาก NotebookLM และมาตรฐาน Antigravity</h3>
           <p>อัปเดตผู้ให้เสียงร้องต้นฉบับจริงครบทั้ง 55 ตัวละคร, ปรับยศ CEO Agent และ The DELTA SYNTH's Staff พร้อมติดตั้งโครงสร้างกฎ `.agents/`</p>
         </div>
       </div>

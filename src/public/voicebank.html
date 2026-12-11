@@ -381,31 +381,31 @@
 
     <div class="filter-hub">
     <div class="filter-search-box">
-      <input type="text" class="filter-search-input" id="singerSearchInput" placeholder="🔍 ค้นหาชื่อนักร้อง (ไทย / อังกฤษ), แนวเพลง, หรือผู้ให้เสียง..." autocomplete="off">
+      <input type="text" class="filter-search-input" id="singerSearchInput" aria-label="ค้นหาชื่อนักร้อง แนวเพลง หรือผู้ให้เสียง" placeholder="🔍 ค้นหาชื่อนักร้อง (ไทย / อังกฤษ), แนวเพลง, หรือผู้ให้เสียง..." autocomplete="off">
     </div>
     <div class="filter-rows-wrapper">
       <div class="filter-sub-row">
         <span class="filter-sub-label">สถานะ:</span>
-        <button class="filter-chip active" data-filter="all">ทั้งหมด (55)</button>
-        <button class="filter-chip" data-filter="official-release">✓ เป็นทางการ (Active)</button>
-        <button class="filter-chip" data-filter="upcoming">⏳ รอเปิดตัว (Upcoming)</button>
-        <button class="filter-chip" data-filter="private">🔒 ไพรเวท (Private)</button>
+        <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">ทั้งหมด (55)</button>
+        <button type="button" class="filter-chip" data-filter="official-release" aria-pressed="false">✓ เป็นทางการ (Active)</button>
+        <button type="button" class="filter-chip" data-filter="upcoming" aria-pressed="false">⏳ รอเปิดตัว (Upcoming)</button>
+        <button type="button" class="filter-chip" data-filter="private" aria-pressed="false">🔒 ไพรเวท (Private)</button>
       </div>
       <div class="filter-sub-row">
         <span class="filter-sub-label">สังกัด:</span>
-        <button class="filter-chip" data-filter="official-delta">Δ Official DELTA</button>
-        <button class="filter-chip" data-filter="partner">🤝 OpenUtau Partner</button>
-        <button class="filter-chip" data-filter="collab">👑 Major Collab</button>
+        <button type="button" class="filter-chip" data-filter="official-delta" aria-pressed="false">Δ Official DELTA</button>
+        <button type="button" class="filter-chip" data-filter="partner" aria-pressed="false">🤝 OpenUtau Partner</button>
+        <button type="button" class="filter-chip" data-filter="collab" aria-pressed="false">👑 Major Collab</button>
       </div>
       <div class="filter-sub-row">
         <span class="filter-sub-label">หมวดหมู่:</span>
-        <button class="filter-chip" data-filter="female">หญิง (Female · 16)</button>
-        <button class="filter-chip" data-filter="lgbtq">LGBTQ (5)</button>
-        <button class="filter-chip" data-filter="male">ชาย (Male)</button>
-        <button class="filter-chip" data-filter="th">TH</button>
-        <button class="filter-chip" data-filter="jp">JP</button>
-        <button class="filter-chip" data-filter="en">EN</button>
-        <button class="filter-chip" data-filter="ai">AI</button>
+        <button type="button" class="filter-chip" data-filter="female" aria-pressed="false">หญิง (Female · 16)</button>
+        <button type="button" class="filter-chip" data-filter="lgbtq" aria-pressed="false">LGBTQ (5)</button>
+        <button type="button" class="filter-chip" data-filter="male" aria-pressed="false">ชาย (Male)</button>
+        <button type="button" class="filter-chip" data-filter="th" aria-pressed="false">TH</button>
+        <button type="button" class="filter-chip" data-filter="jp" aria-pressed="false">JP</button>
+        <button type="button" class="filter-chip" data-filter="en" aria-pressed="false">EN</button>
+        <button type="button" class="filter-chip" data-filter="ai" aria-pressed="false">AI</button>
       </div>
     </div>
   </div>
@@ -2201,8 +2201,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   filterChips.forEach(chip => {
     chip.addEventListener('click', () => {
-      filterChips.forEach(c => c.classList.remove('active'));
+      filterChips.forEach(c => {
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed', 'false');
+      });
       chip.classList.add('active');
+      chip.setAttribute('aria-pressed', 'true');
       currentFilter = chip.getAttribute('data-filter') || 'all';
       applyFilter();
     });

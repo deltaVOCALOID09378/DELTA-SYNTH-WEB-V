@@ -1404,3 +1404,23 @@ footer{
   font-size: 13px;
   color: var(--muted, #a0a0b0);
 }
+
+/* Accessibility: Skip to main content link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  padding: 10px 16px;
+  background: #cc2200;
+  color: #f0f0f0;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 16px;
+  outline: 2px solid #ffd400;
+  outline-offset: 2px;
+}
